@@ -477,6 +477,18 @@ ul {
   color: #FFFFFF;
 }
 
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-primary span:last-child {
+  transition: transform var(--transition);
+}
+
+.btn-primary:hover span:last-child {
+  transform: translateX(3px);
+}
+
 .btn-secondary {
   background: var(--surface);
   color: var(--charcoal-deep);
@@ -1135,7 +1147,7 @@ ul {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--shadow-card);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
   height: 100%;
   border-radius: var(--radius-sm);
 }
@@ -1143,6 +1155,7 @@ ul {
 .expertise-card:hover {
   border-color: var(--forest);
   box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
 }
 
 .expertise-card-top {
@@ -1903,6 +1916,58 @@ ul {
 .hero-focus-tag:hover {
   border-color: var(--forest);
   transform: translateY(-1px);
+}
+
+/* Additional tactile micro-motions */
+.hero-stage-img {
+  transition: transform 0.45s var(--ease);
+}
+
+.hero-profile-card:hover .hero-stage-img {
+  transform: scale(1.025);
+}
+
+.hero-highlight-item {
+  transition: transform var(--transition);
+}
+
+.hero-highlight-item:hover {
+  transform: translateY(-1px);
+}
+
+.hero-highlight-item:hover .hero-highlight-num {
+  color: var(--forest-vivid);
+}
+
+.about-tenet-item,
+.trajectory-chips span,
+.impact-row-pills span,
+.pillar-tech-chips span {
+  transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.about-tenet-item:hover,
+.trajectory-chips span:hover,
+.impact-row-pills span:hover,
+.pillar-tech-chips span:hover {
+  border-color: var(--forest);
+  transform: translateY(-1px);
+}
+
+.pillar-row {
+  transition: background-color var(--transition);
+}
+
+.pillar-row:hover {
+  background-color: var(--surface-raised);
+}
+
+.impact-card-block {
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.impact-card-block:hover {
+  transform: translateY(-2px);
 }
 
 /* ============================================================
