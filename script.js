@@ -298,19 +298,19 @@
     let rafId = null;
 
     const palette = [
-      'rgba(36, 60, 53, 0.24)',   // Forest
-      'rgba(27, 79, 66, 0.20)',   // Forest Vivid
-      'rgba(47, 90, 56, 0.18)',   // Sage Deep
-      'rgba(138, 179, 148, 0.28)' // Soft Sage
+      'rgba(36, 60, 53, 0.50)',   // Forest
+      'rgba(27, 79, 66, 0.44)',   // Forest Vivid
+      'rgba(47, 90, 56, 0.42)',   // Sage Deep
+      'rgba(5, 150, 105, 0.38)'   // Emerald Accent
     ];
 
     function createParticle() {
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        r: 1.2 + Math.random() * 1.6,
-        vx: (Math.random() - 0.5) * 0.24,
-        vy: -0.12 - Math.random() * 0.22,
+        r: 1.8 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: -0.22 - Math.random() * 0.34,
         phase: Math.random() * Math.PI * 2,
         color: palette[Math.floor(Math.random() * palette.length)]
       };
@@ -325,7 +325,7 @@
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = width < 640 ? 18 : 34;
+      const targetCount = width < 640 ? 28 : 52;
       particles = Array.from({ length: targetCount }, createParticle);
     }
 
@@ -334,8 +334,8 @@
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.phase += 0.012;
-        p.x += p.vx + Math.sin(p.phase) * 0.1;
+        p.phase += 0.016;
+        p.x += p.vx + Math.sin(p.phase) * 0.16;
         p.y += p.vy;
 
         if (p.y < -10) p.y = height + 10;
@@ -352,13 +352,13 @@
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 11500) {
-            const alpha = (1 - distSq / 11500) * 0.075;
+          if (distSq < 18000) {
+            const alpha = (1 - distSq / 18000) * 0.16;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
             ctx.strokeStyle = `rgba(36, 60, 53, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 0.75;
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
