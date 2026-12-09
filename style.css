@@ -554,7 +554,7 @@ ul {
   width: clamp(340px, 38vw, 500px);
   height: auto;
   transform: translate(-50%, -50%);
-  opacity: 0.15;
+  opacity: 0.24;
   pointer-events: none;
   user-select: none;
   z-index: 0;
