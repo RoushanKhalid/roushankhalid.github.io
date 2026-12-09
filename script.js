@@ -237,14 +237,44 @@
 
   /* ===========================
      RESTRAINED SCROLL REVEALS
-     (Safe: Never hides content if observer is delayed)
+     (Safe: Never hides above-the-fold or if observer unavailable)
   =========================== */
   function initScrollAnimations() {
-    // All content remains visible by default
-    const cards = document.querySelectorAll(
-      '.expertise-card, .impact-card-block, .journey-item, .milestone-box, .about-narrative-card, .about-pillars-card'
+    const targets = document.querySelectorAll(
+      '.section-header, .about-narrative-card, .about-pillars-card, .expertise-card, .impact-card-block, .trajectory-col-card, .contact-card'
     );
-    cards.forEach(el => el.classList.add('is-revealed'));
+    if (!targets.length) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('is-revealed'));
+      return;
+    }
+
+    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.remove('reveal-pending');
+        el.classList.add('is-revealed');
+        obs.unobserve(el);
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -32px 0px'
+    });
+
+    targets.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > viewportH * 0.92) {
+        el.classList.add('reveal-ready', 'reveal-pending');
+        el.style.transitionDelay = `${(idx % 3) * 55}ms`;
+        observer.observe(el);
+      } else {
+        el.classList.add('is-revealed');
+      }
+    });
   }
 
   /* ===========================
