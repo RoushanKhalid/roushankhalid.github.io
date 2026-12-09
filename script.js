@@ -278,6 +278,110 @@
   }
 
   /* ===========================
+     SUBTLE EDITORIAL HERO PARTICLES
+     (Forest & Sage micro-nodes, respects reduced-motion)
+  =========================== */
+  function initHeroParticles() {
+    const canvas = document.getElementById('heroParticles');
+    const hero = document.getElementById('hero');
+    if (!canvas || !hero) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let rafId = null;
+
+    const palette = [
+      'rgba(36, 60, 53, 0.24)',   // Forest
+      'rgba(27, 79, 66, 0.20)',   // Forest Vivid
+      'rgba(47, 90, 56, 0.18)',   // Sage Deep
+      'rgba(138, 179, 148, 0.28)' // Soft Sage
+    ];
+
+    function createParticle() {
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.2 + Math.random() * 1.6,
+        vx: (Math.random() - 0.5) * 0.24,
+        vy: -0.12 - Math.random() * 0.22,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      };
+    }
+
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = width < 640 ? 18 : 34;
+      particles = Array.from({ length: targetCount }, createParticle);
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.phase += 0.012;
+        p.x += p.vx + Math.sin(p.phase) * 0.1;
+        p.y += p.vy;
+
+        if (p.y < -10) p.y = height + 10;
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 11500) {
+            const alpha = (1 - distSq / 11500) * 0.075;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(36, 60, 53, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    });
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  /* ===========================
      INITIALIZE ON DOM READY
   =========================== */
   function init() {
@@ -288,6 +392,7 @@
     initBackToTop();
     initFloatingWhatsApp();
     initScrollAnimations();
+    initHeroParticles();
   }
 
   if (document.readyState === 'loading') {
