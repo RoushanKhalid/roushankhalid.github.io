@@ -558,6 +558,22 @@ ul {
   pointer-events: none;
   user-select: none;
   z-index: 0;
+  animation: hero-globe-spin 48s linear infinite;
+}
+
+@keyframes hero-globe-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content-globe {
+    animation: none;
+  }
 }
 
 .hero-meta-label {
