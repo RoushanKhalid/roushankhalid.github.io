@@ -298,9 +298,10 @@
     let rafId = null;
 
     const tokens = [
-      'LLM', 'RAG', 'PyTorch', 'FastAPI', 'Docker', 'async',
-      'Agent', 'Tensor', 'PostgreSQL', 'Redis', 'eval()',
-      'API', 'Transformer', 'Python', 'Vector', 'Pipeline'
+      'Multi-Agent', 'RAG Pipeline', 'Microservices', 'System Design',
+      'Inference', 'Orchestration', 'Fault Tolerance', 'Observability',
+      'Concurrency', 'Evaluation', 'Distributed', 'Low Latency',
+      'Alignment', 'Deterministic', 'Embeddings', 'Scalability'
     ];
     const palette = [
       'rgba(36, 60, 53, 0.34)',   // Forest
