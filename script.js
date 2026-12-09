@@ -297,25 +297,29 @@
     let glyphs = [];
     let rafId = null;
 
-    const kinds = ['cross', 'ring', 'square', 'λ', 'Σ', '∇', '01', '{ }', '→'];
+    const tokens = [
+      'LLM', 'RAG', 'PyTorch', 'FastAPI', 'Docker', 'async',
+      'Agent', 'Tensor', 'PostgreSQL', 'Redis', 'eval()',
+      'API', 'Transformer', 'Python', 'Vector', 'Pipeline'
+    ];
     const palette = [
-      'rgba(36, 60, 53, 0.36)',   // Forest
-      'rgba(27, 79, 66, 0.34)',   // Forest Vivid
-      'rgba(47, 90, 56, 0.30)',   // Sage Deep
-      'rgba(5, 150, 105, 0.32)'   // Emerald
+      'rgba(36, 60, 53, 0.34)',   // Forest
+      'rgba(27, 79, 66, 0.32)',   // Forest Vivid
+      'rgba(47, 90, 56, 0.28)',   // Sage Deep
+      'rgba(5, 150, 105, 0.30)'   // Emerald
     ];
 
     function createGlyph(randomY = true) {
-      const kind = kinds[Math.floor(Math.random() * kinds.length)];
+      const label = tokens[Math.floor(Math.random() * tokens.length)];
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : height + 20,
-        kind,
-        size: 10 + Math.random() * 5,
-        vy: -0.22 - Math.random() * 0.28,
-        vx: (Math.random() - 0.5) * 0.16,
-        angle: (Math.random() - 0.5) * 0.35,
-        vAngle: (Math.random() - 0.5) * 0.003,
+        y: randomY ? Math.random() * height : height + 24,
+        label,
+        size: 10.5 + Math.random() * 2.5,
+        vy: -0.22 - Math.random() * 0.24,
+        vx: (Math.random() - 0.5) * 0.14,
+        angle: (Math.random() - 0.5) * 0.12,
+        vAngle: (Math.random() - 0.5) * 0.0012,
         phase: Math.random() * Math.PI * 2,
         color: palette[Math.floor(Math.random() * palette.length)]
       };
@@ -330,12 +334,11 @@
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = width < 640 ? 18 : 30;
+      const targetCount = width < 640 ? 14 : 24;
       glyphs = Array.from({ length: targetCount }, () => createGlyph(true));
     }
 
     function drawGlyph(g) {
-      // Smoothly fade near top and bottom edges
       const edgeFade = Math.min(1, Math.min(g.y / 70, (height - g.y) / 70));
       if (edgeFade <= 0.02) return;
 
@@ -343,32 +346,27 @@
       ctx.translate(g.x, g.y);
       ctx.rotate(g.angle);
       ctx.globalAlpha = Math.max(0, edgeFade);
+      ctx.font = `600 ${g.size.toFixed(1)}px "IBM Plex Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const textW = ctx.measureText(g.label).width;
+      const padX = 7;
+      const boxW = textW + padX * 2;
+      const boxH = g.size + 8;
+
       ctx.strokeStyle = g.color;
-      ctx.fillStyle = g.color;
-      ctx.lineWidth = 1.25;
-
-      if (g.kind === 'cross') {
-        const s = g.size * 0.42;
-        ctx.beginPath();
-        ctx.moveTo(-s, 0);
-        ctx.lineTo(s, 0);
-        ctx.moveTo(0, -s);
-        ctx.lineTo(0, s);
-        ctx.stroke();
-      } else if (g.kind === 'ring') {
-        ctx.beginPath();
-        ctx.arc(0, 0, g.size * 0.36, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (g.kind === 'square') {
-        const s = g.size * 0.65;
-        ctx.strokeRect(-s / 2, -s / 2, s, s);
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, 3);
       } else {
-        ctx.font = `600 ${Math.round(g.size)}px "IBM Plex Mono", monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(g.kind, 0, 0);
+        ctx.rect(-boxW / 2, -boxH / 2, boxW, boxH);
       }
+      ctx.stroke();
 
+      ctx.fillStyle = g.color;
+      ctx.fillText(g.label, 0, 0.5);
       ctx.restore();
     }
 
