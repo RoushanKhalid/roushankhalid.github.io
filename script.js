@@ -298,10 +298,10 @@
     let rafId = null;
 
     const tokens = [
-      'Multi-Agent', 'RAG Pipeline', 'Microservices', 'System Design',
-      'Inference', 'Orchestration', 'Fault Tolerance', 'Observability',
-      'Concurrency', 'Evaluation', 'Distributed', 'Low Latency',
-      'Alignment', 'Deterministic', 'Embeddings', 'Scalability'
+      'Software Systems', 'Product Engineering', 'Backend APIs', 'System Design',
+      'Applied AI/ML', 'RAG Search', 'FastAPI', 'PostgreSQL',
+      'Redis Queues', 'Docker', 'Offline Sync', 'Data Pipelines',
+      'Clean Architecture', 'Reliability', 'Scalability', 'Problem Solving'
     ];
     const palette = [
       'rgba(36, 60, 53, 0.34)',   // Forest
@@ -409,6 +409,85 @@
   }
 
   /* ===========================
+     PAGE-WIDE RANDOM WANDERING GLOBE
+  =========================== */
+  function initRandomGlobe() {
+    const globe = document.getElementById('pageBgGlobe');
+    if (!globe) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      globe.style.transform = 'translate3d(calc(50vw - 50%), calc(50vh - 50%), 0)';
+      return;
+    }
+
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let x = vw * 0.35 + (Math.random() - 0.5) * vw * 0.25;
+    let y = vh * 0.4 + (Math.random() - 0.5) * vh * 0.25;
+    let wanderAngle = Math.random() * Math.PI * 2;
+    let vx = Math.cos(wanderAngle) * 0.55;
+    let vy = Math.sin(wanderAngle) * 0.55;
+    let rot = Math.random() * 360;
+    const rotSpeed = 0.055;
+    let rafId = null;
+
+    function onResize() {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+    }
+
+    function step() {
+      const size = globe.offsetWidth || 340;
+
+      // Random organic steering so it never follows a fixed orbit
+      wanderAngle += (Math.random() - 0.5) * 0.09;
+      const speed = 0.65;
+      const targetVx = Math.cos(wanderAngle) * speed;
+      const targetVy = Math.sin(wanderAngle) * speed;
+
+      vx += (targetVx - vx) * 0.025;
+      vy += (targetVy - vy) * 0.025;
+
+      // Soft boundary steering so it roams the whole screen without disappearing
+      const pad = size * 0.2;
+      if (x < -pad) {
+        vx += 0.04;
+        wanderAngle = (Math.random() - 0.5) * 1.2;
+      } else if (x > vw - size + pad) {
+        vx -= 0.04;
+        wanderAngle = Math.PI + (Math.random() - 0.5) * 1.2;
+      }
+      if (y < -pad) {
+        vy += 0.04;
+        wanderAngle = Math.PI * 0.5 + (Math.random() - 0.5) * 1.2;
+      } else if (y > vh - size + pad) {
+        vy -= 0.04;
+        wanderAngle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.2;
+      }
+
+      x += vx;
+      y += vy;
+      rot = (rot + rotSpeed) % 360;
+
+      globe.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    });
+
+    window.addEventListener('resize', onResize, { passive: true });
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  /* ===========================
      INITIALIZE ON DOM READY
   =========================== */
   function init() {
@@ -420,6 +499,7 @@
     initFloatingWhatsApp();
     initScrollAnimations();
     initHeroParticles();
+    initRandomGlobe();
   }
 
   if (document.readyState === 'loading') {
