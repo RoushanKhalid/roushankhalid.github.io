@@ -1,7 +1,7 @@
 {
   "hero": {
     "name": "Sk. Roushan Khalid",
-    "badge": "SOFTWARE ENGINEER · PRODUCT ENGINEER · AI/ML",
+    "badge": "SOFTWARE ENGINEER · PRODUCT ENGINEER · AI/ML ENGINEER",
     "roleStatic": "Focus:",
     "typingPhrases": [
       "Software & Backend Engineering",
@@ -11,7 +11,7 @@
     ],
     "philosophy": "Engineering reliable software. Shipping products that matter. Applying practical AI.",
     "location": "Dhaka, Bangladesh",
-    "title": "Sk. Roushan Khalid | Software Engineer, Product Engineer & AI/ML"
+    "title": "Sk. Roushan Khalid | Software, Product & AI/ML Engineer"
   },
   "about": {
     "lead": "I focus on building software that performs reliably in real-world conditions and solves practical problems for users.",
@@ -28,7 +28,7 @@
     "lookingFor": [
       "Software Engineer Roles",
       "Product Engineer Roles",
-      "Applied AI/ML Engineering"
+      "AI/ML Engineer Roles"
     ],
     "summary": "Engineering reliable software. Shipping products that matter. Applying practical AI."
   },
@@ -253,6 +253,6 @@
     "whatsapp": "8801760535087",
     "location": "Dhaka, Bangladesh",
     "footerNote": "Engineering reliable software. Shipping products that matter. Applying practical AI.",
-    "footerCopy": "© 2026 Sk. Roushan Khalid • Software Engineer, Product Engineer & AI/ML"
+    "footerCopy": "© 2026 Sk. Roushan Khalid • Software, Product & AI/ML Engineer"
   }
 }
