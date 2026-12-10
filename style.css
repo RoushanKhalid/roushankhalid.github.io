@@ -572,7 +572,7 @@ ul {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: 1.3fr 0.82fr;
+  grid-template-columns: 1.25fr 0.88fr;
   gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
   width: 100%;
@@ -800,14 +800,14 @@ ul {
 .hero-stage::before {
   content: '';
   position: absolute;
-  width: clamp(485px, 42.5vw, 575px);
-  height: clamp(485px, 42.5vw, 575px);
+  width: clamp(415px, min(40vw, 62vh), 530px);
+  height: clamp(415px, min(40vw, 62vh), 530px);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1.5px dashed rgba(36, 60, 53, 0.28);
-  box-shadow: inset 0 0 0 40px rgba(36, 60, 53, 0.035), 0 0 0 56px rgba(36, 60, 53, 0.04);
+  box-shadow: inset 0 0 0 32px rgba(36, 60, 53, 0.035), 0 0 0 38px rgba(36, 60, 53, 0.04);
   pointer-events: none;
   z-index: 0;
 }
@@ -815,8 +815,8 @@ ul {
 .hero-profile-card {
   position: relative;
   z-index: 1;
-  width: clamp(410px, 36.5vw, 485px);
-  height: clamp(410px, 36.5vw, 485px);
+  width: clamp(360px, min(35vw, 55vh), 460px);
+  height: clamp(360px, min(35vw, 55vh), 460px);
   background: var(--surface);
   border: 1.5px solid var(--border-dark);
   padding: clamp(0.85rem, 1.5vw, 1.25rem) clamp(1.5rem, 2.5vw, 2.2rem);
@@ -836,8 +836,8 @@ ul {
 }
 
 .hero-stage-frame {
-  width: clamp(175px, 21.5vh, 218px);
-  height: clamp(175px, 21.5vh, 218px);
+  width: clamp(145px, min(16vw, 20vh), 205px);
+  height: clamp(145px, min(16vw, 20vh), 205px);
   margin: 0 auto;
   border-radius: 50%;
   padding: 4px;
