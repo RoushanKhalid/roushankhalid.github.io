@@ -85,9 +85,9 @@
   --container-max:     1200px;
   --nav-height:        64px;
 
-  /* Section Spacing Tokens (Content-Driven Rhythm) */
-  --section-padding-y: 5.5rem;   /* ~88px Desktop */
-  --header-margin-b:   2.5rem;   /* ~40px Heading to Content */
+  /* Section Spacing Tokens (Compact Content-Driven Rhythm) */
+  --section-padding-y: 3.25rem;
+  --header-margin-b:   1.65rem;
 }
 
 /* ===========================
@@ -519,16 +519,14 @@ ul {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3.25rem 0;
+  padding: 2rem 0;
   scroll-margin-top: calc(var(--nav-height) + 1.25rem);
   overflow: hidden;
 }
 
 @media (min-width: 961px) {
   .hero {
-    min-height: calc(100vh - var(--nav-height));
-    min-height: calc(100dvh - var(--nav-height));
-    padding: clamp(0.85rem, 1.8vh, 1.75rem) 0;
+    padding: clamp(1.5rem, 3.5vh, 2.75rem) 0;
   }
 }
 
@@ -538,7 +536,7 @@ ul {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(0.9rem, 2vh, 1.65rem);
+  gap: clamp(0.9rem, 1.8vh, 1.45rem);
   width: 100%;
 }
 
@@ -554,7 +552,7 @@ ul {
 .hero-layout {
   display: grid;
   grid-template-columns: 1.3fr 0.82fr;
-  gap: clamp(2rem, 3.5vw, 3.25rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
   width: 100%;
 }
@@ -2067,8 +2065,8 @@ ul {
 /* Viewport <= 1024px (Tablet Landscape) */
 @media (max-width: 1024px) {
   :root {
-    --section-padding-y: 4.5rem;
-    --header-margin-b: 2rem;
+    --section-padding-y: 2.85rem;
+    --header-margin-b: 1.45rem;
   }
 
   .container-content,
@@ -2106,8 +2104,8 @@ ul {
     max-width: 210px;
   }
   :root {
-    --section-padding-y: 4rem;
-    --header-margin-b: 1.85rem;
+    --section-padding-y: 2.5rem;
+    --header-margin-b: 1.35rem;
   }
 
   .nav-live-time {
@@ -2163,7 +2161,7 @@ ul {
 
   /* Hero: Content comes FIRST, then profile card */
   .hero {
-    padding: 3rem 0 2.5rem;
+    padding: 2rem 0 1.75rem;
   }
 
   .hero-container {
@@ -2247,8 +2245,8 @@ ul {
 /* Viewport <= 768px (Small Tablet & Large Mobile) */
 @media (max-width: 768px) {
   :root {
-    --section-padding-y: 3.5rem;
-    --header-margin-b: 1.65rem;
+    --section-padding-y: 2.25rem;
+    --header-margin-b: 1.25rem;
   }
 
   .container-content,
@@ -2276,8 +2274,8 @@ ul {
 @media (max-width: 640px) {
   :root {
     --nav-height: 58px;
-    --section-padding-y: 3rem;
-    --header-margin-b: 1.5rem;
+    --section-padding-y: 2rem;
+    --header-margin-b: 1.15rem;
   }
 
   .container-content,
@@ -2305,7 +2303,7 @@ ul {
   }
 
   .hero {
-    padding: 2rem 0 1.85rem;
+    padding: 1.5rem 0 1.5rem;
   }
 
   .hero-particles {
