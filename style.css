@@ -836,8 +836,8 @@ ul {
 }
 
 .hero-stage-frame {
-  width: clamp(128px, 15vh, 168px);
-  height: clamp(128px, 15vh, 168px);
+  width: clamp(140px, 16.5vh, 182px);
+  height: clamp(140px, 16.5vh, 182px);
   margin: 0 auto;
   border-radius: 50%;
   padding: 4px;
@@ -870,6 +870,8 @@ ul {
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
+  transform: scale(1.14);
+  transform-origin: center 22%;
   border-radius: 50%;
   filter: contrast(1.02);
   display: block;
@@ -2077,7 +2079,7 @@ ul {
 }
 
 .hero-profile-card:hover .hero-stage-img {
-  transform: scale(1.025);
+  transform: scale(1.17);
 }
 
 .hero-highlight-item {
