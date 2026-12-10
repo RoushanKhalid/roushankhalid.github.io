@@ -2232,7 +2232,7 @@ ul {
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  /* Hero: Content comes FIRST, then profile card */
+  /* Hero: Profile card comes FIRST on mobile/tablet, then content */
   .hero {
     padding: 2rem 0 1.75rem;
   }
@@ -2246,12 +2246,16 @@ ul {
     gap: 2rem;
   }
 
-  .hero-content {
+  .hero-stage {
     order: 1;
   }
 
-  .hero-stage {
+  .hero-content {
     order: 2;
+  }
+
+  .hero-stage::before {
+    display: none;
   }
 
   .hero-profile-card {
@@ -2421,6 +2425,10 @@ ul {
 
   .hero-layout {
     gap: 1.25rem;
+  }
+
+  .hero-stage::before {
+    display: none;
   }
 
   .hero-profile-card {
