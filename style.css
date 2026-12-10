@@ -800,8 +800,8 @@ ul {
 .hero-stage::before {
   content: '';
   position: absolute;
-  width: clamp(465px, 41vw, 550px);
-  height: clamp(465px, 41vw, 550px);
+  width: clamp(485px, 42.5vw, 575px);
+  height: clamp(485px, 42.5vw, 575px);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -815,8 +815,8 @@ ul {
 .hero-profile-card {
   position: relative;
   z-index: 1;
-  width: clamp(390px, 35vw, 460px);
-  height: clamp(390px, 35vw, 460px);
+  width: clamp(410px, 36.5vw, 485px);
+  height: clamp(410px, 36.5vw, 485px);
   background: var(--surface);
   border: 1.5px solid var(--border-dark);
   padding: clamp(0.85rem, 1.5vw, 1.25rem) clamp(1.5rem, 2.5vw, 2.2rem);
@@ -836,8 +836,8 @@ ul {
 }
 
 .hero-stage-frame {
-  width: clamp(155px, 19.5vh, 195px);
-  height: clamp(155px, 19.5vh, 195px);
+  width: clamp(175px, 21.5vh, 218px);
+  height: clamp(175px, 21.5vh, 218px);
   margin: 0 auto;
   border-radius: 50%;
   padding: 4px;
