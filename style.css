@@ -836,8 +836,8 @@ ul {
 }
 
 .hero-stage-frame {
-  width: clamp(112px, 13vh, 146px);
-  height: clamp(112px, 13vh, 146px);
+  width: clamp(128px, 15vh, 168px);
+  height: clamp(128px, 15vh, 168px);
   margin: 0 auto;
   border-radius: 50%;
   padding: 4px;
