@@ -241,7 +241,7 @@
   =========================== */
   function initScrollAnimations() {
     const targets = document.querySelectorAll(
-      '.section-header, .about-narrative-card, .about-pillars-card, .expertise-card, .impact-card-block, .trajectory-col-card, .contact-card'
+      '.section-header, .about-narrative-card, .about-pillars-card, .expertise-card, .impact-card-block, .trajectory-col-card, .contact-card-frame'
     );
     if (!targets.length) return;
 
