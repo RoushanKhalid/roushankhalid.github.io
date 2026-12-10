@@ -526,7 +526,9 @@ ul {
 
 @media (min-width: 961px) {
   .hero {
-    padding: clamp(1.5rem, 3.5vh, 2.75rem) 0;
+    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100dvh - var(--nav-height));
+    padding: clamp(1rem, 2.2vh, 2rem) 0;
   }
 }
 
@@ -647,9 +649,9 @@ ul {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.35rem, min(3.85vw, 6.4vh), 3.45rem);
+  font-size: clamp(2.1rem, min(3.2vw, 5.6vh), 2.9rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.14;
   letter-spacing: -0.02em;
   color: var(--charcoal-deep);
 }
@@ -2325,7 +2327,8 @@ ul {
   }
 
   .hero-title {
-    font-size: clamp(1.88rem, 7.6vw, 2.35rem);
+    font-size: clamp(1.62rem, 6.4vw, 2.15rem);
+    line-height: 1.18;
   }
 
   .hero-intro-p {
@@ -2430,16 +2433,8 @@ ul {
   }
 
   .hero-title {
-    font-size: clamp(1.78rem, 7.3vw, 2.18rem);
-  }
-
-  .hero-social-row .sep:last-of-type {
-    display: none;
-  }
-
-  .hero-social-loc {
-    width: 100%;
-    margin-top: 0.1rem;
+    font-size: clamp(1.55rem, 6.2vw, 2rem);
+    line-height: 1.18;
   }
 
   .hero-stage-frame {
