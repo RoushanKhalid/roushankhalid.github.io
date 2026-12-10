@@ -2232,26 +2232,47 @@ ul {
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  /* Hero: Profile card comes FIRST on mobile/tablet, then content */
+  /* Hero: Role badge -> Profile card -> Headline & actions on mobile/tablet */
   .hero {
-    padding: 2rem 0 1.75rem;
+    padding: 1.5rem 0 1.5rem;
   }
 
   .hero-container {
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
 
   .hero-layout {
     grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .hero-stage {
-    order: 1;
+    gap: 1.15rem;
   }
 
   .hero-content {
+    display: contents;
+  }
+
+  .hero-meta-label {
+    order: 1;
+    justify-self: center;
+  }
+
+  .hero-stage {
     order: 2;
+  }
+
+  .hero-title {
+    order: 3;
+  }
+
+  .hero-intro-p {
+    order: 4;
+  }
+
+  .hero-actions {
+    order: 5;
+  }
+
+  .hero-social-row {
+    order: 6;
   }
 
   .hero-stage::before {
