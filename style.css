@@ -298,6 +298,7 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
 }
 
 .nav-brand {
@@ -318,10 +319,10 @@ ul {
 
 .nav-brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   padding-left: 0.75rem;
   border-left: 1px solid var(--border);
   white-space: nowrap;
@@ -330,7 +331,7 @@ ul {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.45rem;
 }
 
 .nav-link {
@@ -2048,6 +2049,13 @@ ul {
    15. RESPONSIVE BREAKPOINTS AUDIT & TUNING
    1280px, 1024px, 768px, 430px, 390px, 360px
 ============================================================ */
+
+/* Viewport <= 1180px (Compact Desktop / Small Laptop) */
+@media (max-width: 1180px) {
+  .nav-brand-sub {
+    display: none;
+  }
+}
 
 /* Viewport <= 1024px (Tablet Landscape) */
 @media (max-width: 1024px) {
