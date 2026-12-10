@@ -800,8 +800,8 @@ ul {
 .hero-stage::before {
   content: '';
   position: absolute;
-  width: clamp(445px, 39.5vw, 535px);
-  height: clamp(445px, 39.5vw, 535px);
+  width: clamp(465px, 41vw, 550px);
+  height: clamp(465px, 41vw, 550px);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -815,16 +815,16 @@ ul {
 .hero-profile-card {
   position: relative;
   z-index: 1;
-  width: clamp(370px, 34vw, 445px);
-  height: clamp(370px, 34vw, 445px);
+  width: clamp(390px, 35vw, 460px);
+  height: clamp(390px, 35vw, 460px);
   background: var(--surface);
   border: 1.5px solid var(--border-dark);
-  padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.75rem, 2.8vw, 2.4rem);
+  padding: clamp(0.85rem, 1.5vw, 1.25rem) clamp(1.5rem, 2.5vw, 2.2rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.4rem, 0.8vh, 0.62rem);
+  gap: clamp(0.32rem, 0.65vh, 0.5rem);
   box-shadow: 0 10px 30px rgba(22, 38, 34, 0.08), 0 0 0 6px rgba(255, 255, 255, 0.72);
   transition: border-color var(--transition), box-shadow var(--transition);
   border-radius: 50%;
@@ -836,8 +836,8 @@ ul {
 }
 
 .hero-stage-frame {
-  width: clamp(140px, 16.5vh, 182px);
-  height: clamp(140px, 16.5vh, 182px);
+  width: clamp(155px, 19.5vh, 195px);
+  height: clamp(155px, 19.5vh, 195px);
   margin: 0 auto;
   border-radius: 50%;
   padding: 4px;
@@ -879,9 +879,9 @@ ul {
   width: 92%;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.15rem;
   border-top: 1px solid var(--border-subtle);
-  padding-top: clamp(0.45rem, 0.9vh, 0.65rem);
+  padding-top: 0.4rem;
   text-align: center;
 }
 
@@ -923,9 +923,9 @@ ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.4rem;
-  width: 74%;
+  width: 72%;
   border-top: 1px solid var(--border);
-  padding-top: clamp(0.45rem, 0.85vh, 0.62rem);
+  padding-top: 0.4rem;
 }
 
 .hero-highlight-item {
