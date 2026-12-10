@@ -800,8 +800,8 @@ ul {
 .hero-stage::before {
   content: '';
   position: absolute;
-  width: clamp(420px, 40vw, 580px);
-  height: clamp(420px, 40vw, 580px);
+  width: clamp(460px, 41vw, 550px);
+  height: clamp(460px, 41vw, 550px);
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -815,17 +815,19 @@ ul {
 .hero-profile-card {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 410px;
+  width: clamp(370px, 34vw, 445px);
+  height: clamp(370px, 34vw, 445px);
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: clamp(1rem, 2vh, 1.45rem);
+  padding: clamp(1.35rem, 2.2vw, 2rem) clamp(1.75rem, 2.8vw, 2.5rem);
   display: flex;
   flex-direction: column;
-  gap: clamp(0.75rem, 1.6vh, 1.1rem);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 0.9vh, 0.7rem);
   box-shadow: var(--shadow-card);
   transition: border-color var(--transition), box-shadow var(--transition);
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
 }
 
 .hero-profile-card:hover {
@@ -834,11 +836,11 @@ ul {
 }
 
 .hero-stage-frame {
-  width: clamp(165px, 23vh, 235px);
-  height: clamp(165px, 23vh, 235px);
+  width: clamp(120px, 14vh, 160px);
+  height: clamp(120px, 14vh, 160px);
   margin: 0 auto;
   border-radius: 50%;
-  padding: 5px;
+  padding: 4px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   box-shadow: 0 4px 16px rgba(36, 60, 53, 0.08);
@@ -847,6 +849,7 @@ ul {
   justify-content: center;
   overflow: hidden;
   transition: transform var(--transition), border-color var(--transition);
+  flex-shrink: 0;
 }
 
 .hero-profile-card:hover .hero-stage-frame {
@@ -873,12 +876,12 @@ ul {
 }
 
 .hero-meta-summary {
-  width: 100%;
+  width: 92%;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.2rem;
   border-top: 1px solid var(--border-subtle);
-  padding-top: clamp(0.6rem, 1.2vh, 0.85rem);
+  padding-top: clamp(0.45rem, 0.9vh, 0.65rem);
   text-align: center;
 }
 
@@ -919,10 +922,10 @@ ul {
 .hero-profile-highlights {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  width: 100%;
+  gap: 0.4rem;
+  width: 82%;
   border-top: 1px solid var(--border);
-  padding-top: clamp(0.65rem, 1.4vh, 0.95rem);
+  padding-top: clamp(0.45rem, 0.9vh, 0.65rem);
 }
 
 .hero-highlight-item {
@@ -2421,9 +2424,17 @@ ul {
   }
 
   .hero-profile-card {
+    width: 100%;
+    height: auto;
     max-width: 100%;
     padding: 1.05rem;
     gap: 0.85rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-meta-summary,
+  .hero-profile-highlights {
+    width: 100%;
   }
 
   .hero-stage-frame {
