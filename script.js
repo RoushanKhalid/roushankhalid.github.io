@@ -298,9 +298,9 @@
     let rafId = null;
 
     const tokens = [
-      'Software Systems', 'Product Engineering', 'Backend APIs', 'System Design',
-      'Applied AI/ML', 'RAG Search', 'FastAPI', 'PostgreSQL',
-      'Redis Queues', 'Docker', 'Offline Sync', 'Data Pipelines',
+      'Software Systems', 'Product Engineering', 'Backend APIs', 'Smart System Design',
+      'Applied AI/ML', 'Document Search', 'Scalable APIs', 'Data Architecture',
+      'Async Workflows', 'Reliable Deployment', 'Offline Sync', 'Data Pipelines',
       'Clean Architecture', 'Reliability', 'Scalability', 'Problem Solving'
     ];
     const palette = [
