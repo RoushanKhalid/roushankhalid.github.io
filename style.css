@@ -50,11 +50,11 @@
   --whatsapp-hover:    #1EBE5D;
 
   /* Typography Colors */
-  --charcoal-deep:     #161817;
-  --charcoal:          #292D2A;
-  --text-secondary:    #69736B;
-  --text-tertiary:     #4A544C;
-  --text-muted:        #859187;
+  --charcoal-deep:     #111312;
+  --charcoal:          #1F2421;
+  --text-secondary:    #3A423C;
+  --text-tertiary:     #2D3530;
+  --text-muted:        #4A544C;
 
   /* Structural Hairline Borders */
   --border:            #DDE2DA;
@@ -240,7 +240,7 @@ ul {
 .section-tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--forest-vivid);
   text-transform: uppercase;
@@ -335,7 +335,7 @@ ul {
 }
 
 .nav-link {
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   font-weight: 550;
   color: var(--text-secondary);
   position: relative;
@@ -375,7 +375,7 @@ ul {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-secondary);
   padding: 0.3rem 0.7rem;
@@ -553,7 +553,7 @@ ul {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
+  grid-template-columns: 1.3fr 0.82fr;
   gap: clamp(2rem, 3.5vw, 3.25rem);
   align-items: center;
   width: 100%;
@@ -563,7 +563,7 @@ ul {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.55rem, 1.1vh, 0.9rem);
+  gap: clamp(0.65rem, 1.3vh, 1.05rem);
 }
 
 .hero-content > *:not(.hero-content-globe) {
@@ -619,7 +619,7 @@ ul {
 
 .hero-meta-label {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: clamp(0.85rem, 1.05vw, 0.95rem);
   font-weight: 700;
   color: var(--forest);
   letter-spacing: 0.08em;
@@ -629,7 +629,7 @@ ul {
   gap: 0.5rem;
   background: var(--forest-subtle);
   border: 1px solid var(--forest-border);
-  padding: 0.3rem 0.85rem;
+  padding: 0.4rem 1.05rem;
   border-radius: var(--radius-pill);
   width: fit-content;
   max-width: 100%;
@@ -649,7 +649,7 @@ ul {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, min(3.1vw, 5.2vh), 2.85rem);
+  font-size: clamp(2.35rem, min(3.85vw, 6.4vh), 3.45rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -664,11 +664,11 @@ ul {
 }
 
 .hero-intro-p {
-  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
-  line-height: 1.65;
+  font-size: clamp(1.12rem, min(1.45vw, 2.6vh), 1.3rem);
+  line-height: 1.58;
   color: var(--charcoal);
   font-weight: 450;
-  max-width: 62ch;
+  max-width: 56ch;
 }
 
 .hero-actions {
@@ -679,23 +679,29 @@ ul {
   margin-top: 0.15rem;
 }
 
+.hero-actions .btn {
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  padding: 0.85rem 1.7rem;
+}
+
 .hero-social-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.85rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: clamp(0.92rem, 1.08vw, 1rem);
   color: var(--text-secondary);
-  padding-top: 0.35rem;
+  padding-top: 0.45rem;
 }
 
 .hero-social-row .sep {
-  color: var(--border-dark);
+  color: var(--text-secondary);
 }
 
 .hero-social-link {
-  color: var(--text-secondary);
+  color: var(--charcoal);
+  font-weight: 550;
   border-bottom: 1px solid transparent;
   transition: all var(--transition);
 }
@@ -706,7 +712,8 @@ ul {
 }
 
 .hero-social-loc {
-  color: var(--text-tertiary);
+  color: var(--charcoal);
+  font-weight: 500;
 }
 
 /* Full-Width Focus Bar Anchoring Bottom of Viewport */
@@ -737,7 +744,7 @@ ul {
 
 .hero-focus-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 750;
   color: var(--forest-vivid);
   text-transform: uppercase;
@@ -753,12 +760,12 @@ ul {
 
 .hero-focus-tag {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 550;
-  color: var(--forest);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--forest-deep);
   background: var(--forest-subtle);
   border: 1px solid var(--forest-border);
-  padding: 0.26rem 0.68rem;
+  padding: 0.3rem 0.75rem;
   border-radius: var(--radius-xs);
   white-space: nowrap;
 }
@@ -778,10 +785,10 @@ ul {
   max-width: 410px;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 1.5rem;
+  padding: clamp(1rem, 2vh, 1.45rem);
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: clamp(0.75rem, 1.6vh, 1.1rem);
   box-shadow: var(--shadow-card);
   transition: border-color var(--transition), box-shadow var(--transition);
   border-radius: var(--radius-sm);
@@ -793,9 +800,8 @@ ul {
 }
 
 .hero-stage-frame {
-  width: 100%;
-  max-width: 240px;
-  height: 240px;
+  width: clamp(165px, 23vh, 235px);
+  height: clamp(165px, 23vh, 235px);
   margin: 0 auto;
   border-radius: 50%;
   padding: 5px;
@@ -838,13 +844,13 @@ ul {
   flex-direction: column;
   gap: 0.3rem;
   border-top: 1px solid var(--border-subtle);
-  padding-top: 0.85rem;
+  padding-top: clamp(0.6rem, 1.2vh, 0.85rem);
   text-align: center;
 }
 
 .hero-stage-name {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.32rem;
   font-weight: 700;
   color: var(--charcoal-deep);
   line-height: 1.2;
@@ -852,9 +858,9 @@ ul {
 
 .hero-stage-role {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--charcoal);
   margin-bottom: 0.15rem;
 }
 
@@ -864,15 +870,16 @@ ul {
   justify-content: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--forest);
+  font-size: 0.88rem;
+  color: var(--forest-vivid);
   font-weight: 700;
 }
 
 .hero-stage-city {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 550;
+  color: var(--charcoal);
 }
 
 .hero-profile-highlights {
@@ -881,7 +888,7 @@ ul {
   gap: 0.5rem;
   width: 100%;
   border-top: 1px solid var(--border);
-  padding-top: 0.95rem;
+  padding-top: clamp(0.65rem, 1.4vh, 0.95rem);
 }
 
 .hero-highlight-item {
@@ -898,7 +905,7 @@ ul {
 
 .hero-highlight-num {
   font-family: var(--font-mono);
-  font-size: 1.02rem;
+  font-size: 1.15rem;
   font-weight: 750;
   color: var(--forest);
   line-height: 1.2;
@@ -906,11 +913,11 @@ ul {
 
 .hero-highlight-label {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-secondary);
-  font-weight: 550;
-  line-height: 1.2;
-  margin-top: 2px;
+  font-size: 0.76rem;
+  color: var(--charcoal);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 3px;
 }
 
 /* ===========================
@@ -2311,8 +2318,8 @@ ul {
   }
 
   .hero-meta-label {
-    font-size: clamp(0.54rem, 2.5vw, 0.66rem);
-    padding: 0.28rem 0.65rem;
+    font-size: clamp(0.64rem, 2.8vw, 0.76rem);
+    padding: 0.32rem 0.75rem;
     letter-spacing: 0.03em;
     gap: 0.4rem;
     flex-wrap: nowrap;
@@ -2320,12 +2327,16 @@ ul {
   }
 
   .hero-title {
-    font-size: clamp(1.75rem, 7.2vw, 2.2rem);
+    font-size: clamp(1.88rem, 7.6vw, 2.35rem);
+  }
+
+  .hero-intro-p {
+    font-size: 1.05rem;
   }
 
   .hero-social-row {
     gap: 0.45rem 0.6rem;
-    font-size: 0.74rem;
+    font-size: 0.82rem;
   }
 
   .hero-container {
@@ -2415,13 +2426,13 @@ ul {
   }
 
   .hero-meta-label {
-    font-size: clamp(0.5rem, 2.45vw, 0.6rem);
-    padding: 0.25rem 0.55rem;
+    font-size: clamp(0.6rem, 2.7vw, 0.72rem);
+    padding: 0.28rem 0.65rem;
     letter-spacing: 0.025em;
   }
 
   .hero-title {
-    font-size: clamp(1.68rem, 7vw, 2.05rem);
+    font-size: clamp(1.78rem, 7.3vw, 2.18rem);
   }
 
   .hero-social-row .sep:last-of-type {
@@ -2439,11 +2450,11 @@ ul {
   }
 
   .hero-highlight-num {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
   }
 
   .hero-highlight-label {
-    font-size: 0.6rem;
+    font-size: 0.7rem;
   }
 
   .about-narrative-card,
