@@ -619,7 +619,7 @@ ul {
 
 .hero-meta-label {
   font-family: var(--font-mono);
-  font-size: clamp(0.85rem, 1.05vw, 0.95rem);
+  font-size: clamp(0.74rem, 0.88vw, 0.82rem);
   font-weight: 700;
   color: var(--forest);
   letter-spacing: 0.08em;
@@ -629,7 +629,7 @@ ul {
   gap: 0.5rem;
   background: var(--forest-subtle);
   border: 1px solid var(--forest-border);
-  padding: 0.4rem 1.05rem;
+  padding: 0.34rem 0.9rem;
   border-radius: var(--radius-pill);
   width: fit-content;
   max-width: 100%;
