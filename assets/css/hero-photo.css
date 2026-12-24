@@ -112,9 +112,9 @@
 }
 
 .hero--photo-bg .hero-focus-tag {
-  background: var(--surface);
+  background: rgba(36, 60, 53, 0.08);
   color: var(--forest);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(36, 60, 53, 0.24);
   border-radius: 999px;
   box-shadow: none;
   padding: 0.22rem 0.68rem;
@@ -125,7 +125,7 @@
 
 .hero--photo-bg .hero-focus-tag:hover {
   border-color: var(--forest);
-  background: rgba(36, 60, 53, 0.04);
+  background: rgba(36, 60, 53, 0.14);
 }
 
 /* laptops and up: photo column on the left, text column on the right, fitted to 100dvh */
