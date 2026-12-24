@@ -59,17 +59,26 @@
   mix-blend-mode: lighten;
 }
 
-/* name and role: clean editorial nameplate centered above the headline (no boxy card borders) */
+/* name and role: high-impact editorial nameplate centered above the headline */
 .hero-id {
   width: 100%;
   align-items: center;
   text-align: center;
-  gap: 0.3rem;
-  padding: 0 0 0.7rem;
-  margin-bottom: 0.15rem;
-  border-bottom: 1px solid var(--border);
+  gap: 0.45rem;
+  padding: 0 0 0.25rem;
+  margin-bottom: 0.1rem;
   animation: hero-fade-up 0.5s var(--ease) both;
   animation-delay: 0.04s;
+}
+
+.hero-id::after {
+  content: '';
+  display: block;
+  width: 52px;
+  height: 2.5px;
+  background: var(--forest-vivid);
+  border-radius: 2px;
+  margin-top: 0.3rem;
 }
 
 .hero-id-row {
@@ -85,20 +94,21 @@
   backdrop-filter: none;
   border-radius: 0;
   padding: 0;
-  font-size: clamp(1.9rem, 2.8vw, 2.55rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--charcoal-deep);
+  font-size: clamp(2.3rem, 3.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--forest-deep);
 }
 
 .hero--photo-bg .hero-id .hero-stage-role {
-  background: transparent;
-  border: none;
+  background: rgba(36, 60, 53, 0.08);
+  border: 1px solid rgba(36, 60, 53, 0.2);
   backdrop-filter: none;
-  border-radius: 0;
-  padding: 0;
+  border-radius: 999px;
+  padding: 0.26rem 0.95rem;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -165,8 +175,8 @@
     gap: clamp(0.45rem, 0.9vh, 0.75rem);
   }
   .hero--photo-bg .hero-title {
-    font-size: clamp(1.75rem, 2.55vw, 2.4rem);
-    line-height: 1.15;
+    font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+    line-height: 1.14;
   }
   .hero--photo-bg .hero-intro-p {
     font-size: clamp(0.98rem, 1.15vw, 1.1rem);
@@ -240,11 +250,12 @@
   .hero--photo-bg .hero-container {
     margin-top: -1.1rem;
   }
-  .hero-id .hero-stage-name {
-    font-size: 1.75rem;
+  .hero--photo-bg .hero-id .hero-stage-name {
+    font-size: 2rem;
   }
   .hero--photo-bg .hero-id .hero-stage-role {
     font-size: 0.74rem;
+    padding: 0.22rem 0.75rem;
   }
   .hero--photo-bg .hero-focus-tag {
     font-size: 0.72rem;
