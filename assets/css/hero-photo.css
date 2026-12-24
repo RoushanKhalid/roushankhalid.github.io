@@ -59,12 +59,12 @@
   mix-blend-mode: lighten;
 }
 
-/* name, role and status above the headline */
+/* name and role centered above the headline */
 .hero-id {
-  width: auto;
-  align-items: flex-start;
-  text-align: left;
-  gap: 0.4rem;
+  width: 100%;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
   padding-top: 0;
   animation: hero-fade-up 0.5s var(--ease) both;
   animation-delay: 0.04s;
@@ -73,38 +73,96 @@
 .hero-id-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.35rem;
 }
 
 .hero-id .hero-stage-name {
-  font-size: 1.5rem;
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  line-height: 1.12;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-id { animation: none; }
 }
 
-/* laptops and up: photo column on the left, text column on the right */
+/* moving domains strip inside the text column */
+.hero--photo-bg .hero-profile-highlights {
+  width: 100%;
+  margin-top: 0.1rem;
+  padding: 0.1rem 0;
+}
+
+@media (min-width: 961px) {
+  .hero--photo-bg .hero-highlight-item {
+    flex: 0 0 calc((100cqw - 3 * var(--highlight-gap)) / 4);
+  }
+}
+
+/* refined Current Focus strip: light editorial pills instead of heavy dark blocks */
+.hero--photo-bg .hero-focus-strip {
+  padding-top: 0.55rem;
+  gap: 0.45rem 0.75rem;
+}
+
+.hero--photo-bg .hero-focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.hero--photo-bg .hero-focus-tag {
+  background: var(--surface);
+  color: var(--forest);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: none;
+  padding: 0.22rem 0.68rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.hero--photo-bg .hero-focus-tag:hover {
+  border-color: var(--forest);
+  background: rgba(36, 60, 53, 0.04);
+}
+
+/* laptops and up: photo column on the left, text column on the right, fitted to 100dvh */
 @media (min-width: 961px) {
   .hero--photo-bg {
     --hero-gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(0.75rem, 1.5vh, 1.25rem) 0;
+  }
+  .hero--photo-bg .hero-container {
+    gap: clamp(0.55rem, 1.1vh, 0.9rem);
+  }
+  .hero--photo-bg .hero-content {
+    grid-column: 2;
+    gap: clamp(0.45rem, 0.9vh, 0.75rem);
+  }
+  .hero--photo-bg .hero-title {
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
   }
   .hero--photo-bg .hero-layout {
     grid-template-columns: 0.82fr 1.3fr;
   }
-  .hero--photo-bg .hero-content {
-    grid-column: 2;
-  }
-  /* Current Focus lines up under the text, so it never sits on the photo */
+  /* Current Focus spans full width so label sits left and all 4 tags stay on 1 line */
   .hero--photo-bg .hero-focus-strip {
-    width: auto;
-    margin-left: calc((100% - var(--hero-gap)) * 0.82 / 2.12 + var(--hero-gap));
-    justify-content: flex-start;
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    flex-wrap: nowrap;
   }
-  /* the four focus tags as two even rows instead of three and one */
   .hero--photo-bg .hero-focus-tags {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1180px) {
+  .hero--photo-bg .hero-focus-tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
   }
 }
 
@@ -122,33 +180,43 @@
     align-items: stretch;
     padding-top: 0;
   }
-  /* the light background wash goes over the photo band too, so its lower edge blends in */
-  .hero--photo-bg::before {
-    z-index: 1;
-  }
   .hero-bg-photo {
     position: relative;
     top: auto;
     left: auto;
     bottom: auto;
     width: 100%;
-    height: clamp(380px, 100vw, 600px);
+    height: clamp(290px, 78vw, 460px);
     flex: none;
   }
   .hero-bg-img {
-    object-position: 70% 0;
-    transform: scale(-1.2, 1.2);
-    transform-origin: 52% 20%;
+    object-position: 66% 12%;
+    transform: scaleX(-1);
+  }
+  .hero--photo-bg .hero-container {
+    margin-top: -1.5rem;
   }
   .hero-id {
     order: 1;
-    justify-self: start;
+    justify-self: center;
+  }
+  .hero--photo-bg .hero-profile-highlights {
+    order: 7;
   }
   .hero-bg-fade {
-    background: linear-gradient(0deg, var(--bg-warm) 0%, rgba(247, 248, 245, 0.85) 14%, rgba(247, 248, 245, 0) 40%);
+    background: linear-gradient(0deg, var(--bg-warm) 0%, rgba(247, 248, 245, 0.88) 16%, rgba(247, 248, 245, 0) 42%);
   }
 }
 
 @media (max-width: 640px) {
-  .hero-id .hero-stage-name { font-size: 1.3rem; }
+  .hero--photo-bg .hero-container {
+    margin-top: -1.1rem;
+  }
+  .hero-id .hero-stage-name {
+    font-size: 1.7rem;
+  }
+  .hero--photo-bg .hero-focus-tag {
+    font-size: 0.72rem;
+    padding: 0.24rem 0.62rem;
+  }
 }
