@@ -1088,6 +1088,11 @@ ul {
   .hero-highlights-track {
     animation: none;
   }
+
+  /* Without motion the dots would all stack on one spot */
+  .hero-orbit-dot {
+    display: none;
+  }
 }
 
 .hero-highlight-item {
@@ -1276,6 +1281,10 @@ ul {
   font-weight: 550;
   color: var(--charcoal-deep);
   line-height: 1.35;
+}
+
+.snapshot-role {
+  display: block;
 }
 
 .snapshot-type {
@@ -2132,7 +2141,7 @@ ul {
   font-size: 0.96rem;
   font-weight: 650;
   color: var(--charcoal-deep);
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .contact-form-card {
@@ -2761,7 +2770,7 @@ select.form-control {
   }
 
   .trajectory-split-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
 
@@ -2821,7 +2830,7 @@ select.form-control {
 
   .expertise-grid {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 0.9rem;
   }
 
   .about-tenets-bar {
@@ -3211,5 +3220,108 @@ select.form-control {
 
   .section-header-art {
     width: 54px;
+  }
+}
+
+/* Even line lengths at every width: no single words left on a last line */
+.section-headline,
+.contact-headline,
+.contact-subtext,
+.contact-form-subtitle,
+.contact-quote-badge,
+.journey-role,
+.journey-org,
+.journey-desc,
+.milestone-name,
+.milestone-info,
+.expertise-desc,
+.deliverable-text,
+.impact-col-body p,
+.snapshot-val,
+.footer-inner > :last-child {
+  text-wrap: balance;
+}
+
+.about-narrative-body p,
+.about-mini-text {
+  text-wrap: pretty;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Tablets and phones: focus tags in an even 2 x 2 grid */
+@media (max-width: 960px) {
+  .hero-focus-tags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .hero-focus-tag {
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* Phones: comfortable tap targets */
+@media (max-width: 640px) {
+  .journey-org strong {
+    white-space: nowrap;
+  }
+
+  .journey-role {
+    line-height: 1.25;
+  }
+
+  .journey-badge {
+    margin-top: 0;
+  }
+
+  .journey-item::before {
+    top: 8px;
+  }
+
+  .hero-social-row {
+    margin: -0.5rem 0;
+  }
+
+  .hero-social-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero-focus-tag {
+    padding: 0.35rem 0.25rem;
+    font-size: clamp(0.6rem, 2.75vw, 0.74rem);
+  }
+
+  .snapshot-sep {
+    display: none;
+  }
+
+  .snapshot-type {
+    display: block;
+  }
+
+  .snapshot-role + .snapshot-role {
+    margin-top: 0.4rem;
+  }
+}
+
+/* Smallest phones */
+@media (max-width: 340px) {
+  .hero-stage-name {
+    font-size: 1.6rem;
+  }
+
+  .journey-item-header {
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.35rem;
   }
 }
