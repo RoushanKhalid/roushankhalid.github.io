@@ -40,7 +40,28 @@ window.addEventListener('DOMContentLoaded', () => {
   bindPasswordToggle();
   bindTabs();
   bindSave();
+  bindContentEvents();
 });
+
+/* Delegated handlers on the (re-rendered) content area: bound once */
+function bindContentEvents() {
+  const content = document.getElementById('adminContent');
+  content.addEventListener('click', (e) => {
+    const removeBtn = e.target.closest('.btn-remove');
+    if (!removeBtn) return;
+    const row = removeBtn.closest('.editor-card, .list-item-row');
+    if (!row) return;
+    const list = row.parentElement;
+    row.remove();
+    renumberCards(list);
+  });
+  content.addEventListener('input', (e) => {
+    if (e.target.matches('input[type="range"]')) {
+      const display = e.target.closest('.range-row')?.querySelector('.range-value');
+      if (display) display.textContent = e.target.value + '%';
+    }
+  });
+}
 
 /* ===========================
    LOGIN / LOGOUT
@@ -53,9 +74,14 @@ function showLogin() {
 function showPanel() {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('adminPanel').style.display = 'grid';
+  const content = document.getElementById('adminContent');
+  content.innerHTML = '<p class="admin-state">Loading portfolio data…</p>';
   loadData().then(data => {
     window._portfolioData = data;
-    renderTab('hero');
+    renderTab(currentTab);
+  }).catch(err => {
+    content.innerHTML = `<p class="admin-state admin-state--error">Could not load portfolio-data.json (${esc(err.message)}). Run <code>node server.js</code> from the project folder and reload.</p>`;
+    document.getElementById('saveBtn').disabled = true;
   });
 }
 
@@ -110,6 +136,7 @@ function bindPasswordToggle() {
 =========================== */
 async function loadData() {
   const res = await fetch('/portfolio-data.json?v=' + Date.now());
+  if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
 
@@ -120,6 +147,7 @@ function bindSave() {
 async function saveData() {
   const btn = document.getElementById('saveBtn');
   const status = document.getElementById('saveStatus');
+  if (!window._portfolioData) return;
   btn.disabled = true;
   btn.textContent = 'Saving…';
 
@@ -137,8 +165,8 @@ async function saveData() {
         headers: { 'Content-Type': 'application/json' },
         body: json
       });
-      const result = await res.json();
-      if (result.ok) {
+      const result = res.ok ? await res.json() : null;
+      if (result && result.ok) {
         saved = true;
         status.textContent = '✓ Saved : portfolio updated';
         status.style.color = 'var(--green)';
@@ -201,7 +229,6 @@ function renderTab(tab) {
   }
   bindTagInputs();
   bindAddRemove();
-  bindRanges();
 }
 
 /* harvest reads DOM back into window._portfolioData */
@@ -349,10 +376,10 @@ function renderSkillsForm(d) {
 }
 
 function harvestSkills() {
-  window._portfolioData.skills = [...document.querySelectorAll('#skills_list .editor-card')].map((card, i) => ({
+  window._portfolioData.skills = [...document.querySelectorAll('#skills_list .editor-card')].map(card => ({
     title: card.querySelector('.sk_title').value,
     description: card.querySelector('.sk_desc').value,
-    tags: getTags('sk_tags_' + i)
+    tags: getCardTags(card)
   }));
 }
 
@@ -447,11 +474,11 @@ function renderTimelineForm(d) {
 
 function harvestTimeline() {
   const d = window._portfolioData;
-  d.timeline = [...document.querySelectorAll('#timeline_list .editor-card')].map((card, i) => ({
+  d.timeline = [...document.querySelectorAll('#timeline_list .editor-card')].map(card => ({
     date: card.querySelector('.tl_date').value,
     title: card.querySelector('.tl_title').value,
     description: card.querySelector('.tl_desc').value,
-    tags: getTags('tl_tags_' + i),
+    tags: getCardTags(card),
     active: card.querySelector('.tl_active').checked
   }));
   d.exploringBars = [...document.querySelectorAll('#bars_list .editor-card')].map(card => ({
@@ -553,6 +580,10 @@ function tagsInputHtml(id, tags) {
   <input type="hidden" id="${id}_hidden" value="${esc(JSON.stringify(tags || []))}" />`;
 }
 
+function getCardTags(card) {
+  return [...card.querySelectorAll('.tag-chip')].map(c => c.dataset.tag);
+}
+
 function getTags(id) {
   try {
     const hidden = document.getElementById(id + '_hidden');
@@ -565,9 +596,10 @@ function getTags(id) {
 }
 
 function bindTagInputs() {
-  document.querySelectorAll('.tags-input-wrap').forEach(wrap => {
+  document.querySelectorAll('.tags-input-wrap:not([data-bound])').forEach(wrap => {
     const input = wrap.querySelector('input[type="text"]');
     if (!input) return;
+    wrap.dataset.bound = '1';
 
     function addTag(val) {
       const v = val.trim();
@@ -575,16 +607,10 @@ function bindTagInputs() {
       const chip = document.createElement('span');
       chip.className = 'tag-chip';
       chip.dataset.tag = v;
-      chip.innerHTML = `${esc(v)}<button type="button" aria-label="Remove">×</button>`;
-      chip.querySelector('button').addEventListener('click', () => chip.remove());
+      chip.innerHTML = `${esc(v)}<button type="button" aria-label="Remove ${esc(v)}">×</button>`;
       wrap.insertBefore(chip, input);
       input.value = '';
     }
-
-    // bind existing remove buttons
-    wrap.querySelectorAll('.tag-chip button').forEach(btn => {
-      btn.addEventListener('click', () => btn.closest('.tag-chip').remove());
-    });
 
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ',') {
@@ -596,7 +622,15 @@ function bindTagInputs() {
       }
     });
 
-    wrap.addEventListener('click', () => input.focus());
+    // One delegated handler covers existing and newly added chips
+    wrap.addEventListener('click', (e) => {
+      const removeBtn = e.target.closest('.tag-chip button');
+      if (removeBtn) {
+        removeBtn.closest('.tag-chip').remove();
+        return;
+      }
+      input.focus();
+    });
   });
 }
 
@@ -604,12 +638,7 @@ function bindTagInputs() {
    ADD / REMOVE ITEMS
 =========================== */
 function bindAddRemove() {
-  // Remove buttons
-  document.querySelectorAll('[data-remove]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      btn.closest('.editor-card, .list-item-row').remove();
-    });
-  });
+  // Remove buttons are handled by the delegated listener in bindContentEvents()
 
   // Add buttons
   document.querySelectorAll('.btn-add').forEach(btn => {
@@ -618,6 +647,7 @@ function bindAddRemove() {
       const type = btn.dataset.type;
       const container = document.getElementById(listId);
       const idx = container.children.length;
+      const uid = `${idx}_${Date.now().toString(36)}`;
 
       let html = '';
       switch (type) {
@@ -643,7 +673,7 @@ function bindAddRemove() {
             </div>
             <div class="form-row full"><div class="form-field"><label>Title</label><input class="sk_title" value="" /></div></div>
             <div class="form-row full"><div class="form-field"><label>Description</label><textarea class="sk_desc" rows="2"></textarea></div></div>
-            <div class="form-row full"><div class="form-field"><label>Tags</label>${tagsInputHtml('sk_tags_'+idx,[])}</div></div>
+            <div class="form-row full"><div class="form-field"><label>Tags</label>${tagsInputHtml('sk_tags_'+uid,[])}</div></div>
           </div>`; break;
         case 'timeline':
           html = `<div class="editor-card" data-idx="${idx}">
@@ -657,7 +687,7 @@ function bindAddRemove() {
             </div>
             <div class="form-row full"><div class="form-field"><label>Title</label><input class="tl_title" value="" /></div></div>
             <div class="form-row full"><div class="form-field"><label>Description</label><textarea class="tl_desc" rows="2"></textarea></div></div>
-            <div class="form-row full"><div class="form-field"><label>Tags</label>${tagsInputHtml('tl_tags_'+idx,[])}</div></div>
+            <div class="form-row full"><div class="form-field"><label>Tags</label>${tagsInputHtml('tl_tags_'+uid,[])}</div></div>
           </div>`; break;
         case 'bar':
           html = `<div class="editor-card" data-idx="${idx}">
@@ -688,31 +718,25 @@ function bindAddRemove() {
       tmp.innerHTML = html;
       const node = tmp.firstElementChild;
       container.appendChild(node);
-      // bind new remove buttons and tag inputs
-      node.querySelectorAll('[data-remove]').forEach(b => {
-        b.addEventListener('click', () => b.closest('.editor-card,.list-item-row').remove());
-      });
+      renumberCards(container);
       bindTagInputs();
-      bindRanges();
+      const firstField = node.querySelector('input:not([type="hidden"]):not([type="checkbox"]), textarea');
+      if (firstField) firstField.focus();
     });
-  });
-}
-
-/* ===========================
-   RANGE INPUTS
-=========================== */
-function bindRanges() {
-  document.querySelectorAll('input[type="range"]').forEach(r => {
-    const display = r.closest('.range-row')?.querySelector('.range-value');
-    if (display) {
-      r.addEventListener('input', () => { display.textContent = r.value + '%'; });
-    }
   });
 }
 
 /* ===========================
    UTILITIES
 =========================== */
+// Keeps "Card 1, Card 2…" labels in order after items are added or removed
+function renumberCards(list) {
+  if (!list) return;
+  list.querySelectorAll(':scope > .editor-card .editor-card-title').forEach((title, i) => {
+    title.textContent = title.textContent.replace(/\d+\s*$/, String(i + 1));
+  });
+}
+
 function esc(str) {
   return String(str || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
@@ -729,14 +753,14 @@ function listValues(containerId, tag) {
 function listTextareaRow(value, idx) {
   return `<div class="list-item-row">
     <textarea rows="2">${esc(value)}</textarea>
-    <button type="button" class="btn-remove">×</button>
+    <button type="button" class="btn-remove" aria-label="Remove paragraph">×</button>
   </div>`;
 }
 
 function listInputRow(value, idx) {
   return `<div class="list-item-row">
     <input type="text" value="${esc(value)}" />
-    <button type="button" class="btn-remove">×</button>
+    <button type="button" class="btn-remove" aria-label="Remove item">×</button>
   </div>`;
 }
 

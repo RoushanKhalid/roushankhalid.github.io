@@ -589,3 +589,21 @@ input[type="checkbox"].toggle {
   min-width: 32px;
   text-align: right;
 }
+
+/* Loading / error state for the editor content area */
+.admin-state {
+  padding: 2rem 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.admin-state--error {
+  color: var(--red);
+}
+
+.admin-state code {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--red-dim);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}

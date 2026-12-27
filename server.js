@@ -11,7 +11,8 @@ const http = require('http');
 const fs   = require('fs');
 const path = require('path');
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const MAX_BODY_BYTES = 1024 * 1024; // 1 MB is far more than portfolio-data.json needs
 const ROOT = __dirname;
 
 const MIME = {
@@ -28,6 +29,27 @@ const MIME = {
   '.woff2':'font/woff2',
 };
 
+function sendJson(res, status, payload) {
+  res.writeHead(status, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(payload));
+}
+
+// Collects a request body, rejecting anything larger than MAX_BODY_BYTES.
+function readBody(req, res, onDone) {
+  let body = '';
+  let tooLarge = false;
+  req.on('data', chunk => {
+    if (tooLarge) return;
+    body += chunk;
+    if (body.length > MAX_BODY_BYTES) {
+      tooLarge = true;
+      sendJson(res, 413, { ok: false, error: 'Request body too large.' });
+      req.destroy();
+    }
+  });
+  req.on('end', () => { if (!tooLarge) onDone(body); });
+}
+
 const server = http.createServer((req, res) => {
 
   // CORS headers (localhost only)
@@ -42,7 +64,15 @@ const server = http.createServer((req, res) => {
   }
 
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
-  let pathname = decodeURIComponent(parsedUrl.pathname);
+  let pathname;
+  try {
+    pathname = decodeURIComponent(parsedUrl.pathname);
+  } catch (_) {
+    // Malformed percent-encoding (e.g. /%E0%A4%A) would otherwise crash the server
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400 Bad Request');
+    return;
+  }
 
   // ── 301 Redirects for dirty URLs with .html ───────────────
   if (pathname === '/index.html') {
@@ -65,11 +95,13 @@ const server = http.createServer((req, res) => {
 
   // ── POST /save (Admin Portfolio Save) ────────────────────
   if (req.method === 'POST' && (pathname === '/save' || pathname === '/api/save')) {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
+    readBody(req, res, body => {
       try {
         const parsed = JSON.parse(body);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          sendJson(res, 400, { ok: false, error: 'Expected a JSON object.' });
+          return;
+        }
         const filePath = path.join(ROOT, 'portfolio-data.json');
         fs.writeFileSync(filePath, JSON.stringify(parsed, null, 2), 'utf-8');
         console.log('[save] portfolio-data.json updated');
@@ -86,12 +118,10 @@ const server = http.createServer((req, res) => {
 
   // ── POST /contact (Direct Contact Message Submission) ────
   if (req.method === 'POST' && (pathname === '/contact' || pathname === '/api/contact')) {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => {
+    readBody(req, res, body => {
       try {
         const payload = JSON.parse(body);
-        if (!payload.email || !payload.message) {
+        if (!payload || !payload.email || !payload.message) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: false, error: 'Email and message are required.' }));
           return;
@@ -200,15 +230,18 @@ const server = http.createServer((req, res) => {
   }
 
   // Security: prevent path traversal
-  if (!candidateFile.startsWith(ROOT)) {
+  const relative = path.relative(ROOT, candidateFile);
+  if (relative.startsWith('..') || path.isAbsolute(relative)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('403 Forbidden');
     return;
   }
 
-  // Don't serve sensitive files (.env, .git, config generators)
+  // Don't serve sensitive files: anything inside a dot-folder or dot-file
+  // (.env, .git/config, .claude/…), config generators, and local message logs
   const base = path.basename(candidateFile);
-  if (base.startsWith('.') || base === 'generate-admin-config.js' || base === 'info.txt' || base === 'contact-messages.json') {
+  const inDotPath = relative.split(path.sep).some(seg => seg.startsWith('.'));
+  if (inDotPath || base === 'generate-admin-config.js' || base === 'info.txt' || base === 'contact-messages.json') {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end('403 Forbidden');
     return;
@@ -225,6 +258,14 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': mime });
     res.end(data);
   });
+});
+
+server.on('error', err => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\n  Port ${PORT} is already in use. Stop the other server or run with PORT=3001 node server.js\n`);
+    process.exit(1);
+  }
+  throw err;
 });
 
 server.listen(PORT, '127.0.0.1', () => {
