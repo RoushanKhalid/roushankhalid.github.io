@@ -1857,58 +1857,6 @@ ul {
   border-radius: var(--radius-xs);
 }
 
-.trajectory-stack-footer {
-  margin-top: 0.25rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.trajectory-stack-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.trajectory-stack-title {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 750;
-  text-transform: uppercase;
-  color: var(--forest-vivid);
-  letter-spacing: 0.08em;
-}
-
-.trajectory-stack-badge {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #047857;
-  background: rgba(5, 150, 105, 0.12);
-  border: 1px solid rgba(5, 150, 105, 0.28);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
-}
-
-.trajectory-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.trajectory-chips span {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--forest-deep);
-  background: var(--forest-subtle);
-  border: 1px solid var(--forest-border);
-  padding: 0.24rem 0.65rem;
-  border-radius: var(--radius-xs);
-}
-
 /* Selected Recognition Milestones */
 .milestones-stack {
   display: flex;
@@ -2477,14 +2425,12 @@ select.form-control {
 }
 
 .about-tenet-item,
-.trajectory-chips span,
 .impact-row-pills span,
 .pillar-tech-chips span {
   transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
 }
 
 .about-tenet-item:hover,
-.trajectory-chips span:hover,
 .impact-row-pills span:hover,
 .pillar-tech-chips span:hover {
   border-color: var(--forest);
