@@ -31,6 +31,8 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+button { font-family: inherit; }
+
 /* ===========================
    LOGIN
 =========================== */
@@ -48,7 +50,7 @@ html, body {
   max-width: 380px;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 2.5rem 2rem;
   display: flex;
   flex-direction: column;
@@ -61,7 +63,7 @@ html, body {
   height: 52px;
   background: var(--accent-dim);
   border: 1px solid rgba(99,102,241,0.25);
-  border-radius: 12px;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -151,6 +153,11 @@ html, body {
   text-align: center;
 }
 
+.login-error:empty {
+  min-height: 0;
+  margin-top: -1rem;
+}
+
 .btn-login {
   width: 100%;
   padding: 0.7rem;
@@ -192,7 +199,7 @@ html, body {
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 0;
+  padding: 0 0 1.5rem;
   overflow-y: auto;
 }
 
@@ -201,7 +208,11 @@ html, body {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--accent);
-  padding: 0 1.25rem 1.5rem;
+  height: var(--topbar); /* divider lines up with the topbar */
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
   border-bottom: 1px solid var(--border);
   margin-bottom: 1rem;
 }
@@ -252,6 +263,7 @@ html, body {
   font-size: 0.8rem;
   color: var(--text-muted);
   padding: 0.4rem 0.75rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   transition: color 0.2s, background 0.2s;
   text-decoration: none;
@@ -466,9 +478,12 @@ html, body {
   align-items: flex-start;
 }
 
+.list-item-row:has(> input) { align-items: center; }
+
 .list-item-row textarea,
 .list-item-row input {
   flex: 1;
+  min-width: 0;
   padding: 0.55rem 0.75rem;
   background: var(--bg-alt);
   border: 1px solid var(--border);
@@ -514,7 +529,7 @@ html, body {
   font-size: 0.8rem;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
 }
 .btn-add:hover { background: var(--accent-dim); border-color: rgba(99,102,241,0.5); }
 
@@ -606,4 +621,50 @@ input[type="checkbox"].toggle {
   background: var(--red-dim);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
+}
+
+/* Phones: sidebar becomes a top bar so the editor gets the full width */
+@media (max-width: 640px) {
+  .admin-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+  }
+
+  .sidebar-logo {
+    padding: 0 1rem;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .sidebar-footer {
+    flex-direction: row;
+    padding: 0 1rem 0 0;
+    border-top: none;
+  }
+
+  .sidebar-nav {
+    grid-column: 1 / -1;
+    order: 3;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0 0.25rem 0.5rem;
+  }
+
+  .nav-item { flex-shrink: 0; }
+
+  .admin-main { height: auto; min-height: 0; }
+  .admin-topbar { padding: 0 1rem; }
+  .admin-content { padding: 1.25rem 1rem; }
+  .save-status { min-width: 0; }
+  .form-row { grid-template-columns: minmax(0, 1fr); }
 }
