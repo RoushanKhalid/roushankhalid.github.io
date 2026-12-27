@@ -102,7 +102,7 @@
         "@id": "https://roushankhalid.github.io/#profilepage",
         "url": "https://roushankhalid.github.io/",
         "name": "Sk. Roushan Khalid | AI & Software Engineer",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-27",
         "mainEntity": {
           "@id": "https://roushankhalid.github.io/#person"
         },
@@ -130,8 +130,7 @@
 
   <!-- Main Stylesheet -->
   <link rel="preload" as="image" href="assets/images/stage-campaignflow.jpg" />
-  <link rel="stylesheet" href="assets/css/style.css?v=105" />
-  <link rel="stylesheet" href="assets/css/hero-photo.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=200" />
 </head>
 
 <body>
@@ -147,17 +146,18 @@
       <div class="nav-container">
 
         <div class="nav-brand">
-          <a href="#hero" class="nav-logo" aria-label="Roushan Khalid Home">
-            Roushan Khalid
+          <a href="#hero" class="nav-logo" aria-label="Roushan Khalid, back to top">
+            <span class="nav-monogram" aria-hidden="true">RK</span>
+            <span class="nav-logo-text">Roushan Khalid</span>
           </a>
         </div>
 
-        <ul class="nav-links" id="navLinks" role="menubar">
-          <li role="none"><a href="#about" class="nav-link" role="menuitem">About</a></li>
-          <li role="none"><a href="#trajectory" class="nav-link" role="menuitem">Trajectory</a></li>
-          <li role="none"><a href="#expertise" class="nav-link" role="menuitem">Expertise</a></li>
-          <li role="none"><a href="#impact" class="nav-link" role="menuitem">Impact</a></li>
-          <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#trajectory" class="nav-link">Trajectory</a></li>
+          <li><a href="#expertise" class="nav-link">Expertise</a></li>
+          <li><a href="#impact" class="nav-link">Impact</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
 
         <div class="nav-actions">
@@ -181,178 +181,118 @@
     </nav>
   </header>
 
-  <!-- FLOATING BACKGROUND GLOBE -->
-  <img src="assets/images/slider-1-1-forest.png" alt="" class="hero-content-globe" id="pageBgGlobe" aria-hidden="true"
-    loading="eager" />
-
   <!-- MAIN CONTENT CONTAINER -->
   <main id="mainContent">
 
     <!-- ===========================
          01. HERO SECTION
     ============================ -->
-    <section class="hero hero--photo-bg hero--tone-natural" id="hero">
-      <!-- his stage photo as the background of the left side (mirrored, facing the text); change hero--tone-natural to hero--tone-forest or hero--tone-bw for other colours -->
-      <div class="hero-bg-photo">
-        <img src="assets/images/stage-campaignflow.jpg" alt="Sk. Roushan Khalid presenting CampaignFlow on stage"
-          class="hero-bg-img" width="800" height="800" loading="eager" fetchpriority="high" decoding="async" />
-        <div class="hero-bg-fade" aria-hidden="true"></div>
-      </div>
-      <canvas id="heroParticles" class="hero-particles" aria-hidden="true"></canvas>
-      <div class="container-content hero-container">
-        <div class="hero-layout">
+    <section class="hero" id="hero" aria-labelledby="heroName">
+      <div class="container-content hero-inner">
 
-          <!-- Text column (right side on laptops; below the photo on phones): Narrative Identity & Actions -->
-          <div class="hero-content">
-            <!-- who he is, on the cream side so nothing covers the photo -->
-            <div class="hero-meta-summary hero-id">
-              <div class="hero-stage-name">Sk. Roushan Khalid</div>
-              <div class="hero-id-row">
-                <div class="hero-stage-role">AI &amp; Software Engineer</div>
-              </div>
-            </div>
+        <!-- Copy column: who, what, and how to reach -->
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            <span>AI &amp; Software Engineer</span>
+            <span class="hero-kicker-sep" aria-hidden="true"></span>
+            <span>Dhaka, Bangladesh</span>
+          </p>
 
-            <h1 class="hero-title">
-              Engineering reliable software.<br />
-              Shipping products that matter.<br />
-              <em>Applying practical AI.</em>
-            </h1>
+          <h1 class="hero-name" id="heroName"><span class="hero-name-prefix">Sk.</span> Roushan Khalid</h1>
 
-            <p class="hero-intro-p">
-              I work as an <strong>AI &amp; Software Engineer</strong> across <strong>applied AI/ML</strong>,
-              <strong>software systems</strong>, <strong>cloud infrastructure</strong>, and <strong>product
-                development</strong> to build fast, reliable software.
-            </p>
+          <p class="hero-statement">
+            Engineering reliable software.<br />
+            Shipping products that matter.<br />
+            <em>Applying practical AI.</em>
+          </p>
 
-            <div class="hero-actions">
-              <a href="https://wa.me/8801760535087?text=Hi%20Khalid%2C%20hope%20you%27re%20doing%20well!%20I%27d%20love%20to%20connect%20and%20discuss%20collaborating%20on%20something%20meaningful."
-                target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="Chat on WhatsApp">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <p class="hero-intro">
+            I work as an <strong>AI &amp; Software Engineer</strong> across <strong>applied AI/ML</strong>,
+            <strong>software systems</strong>, <strong>cloud infrastructure</strong>, and <strong>product
+              development</strong> to build fast, reliable software.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/8801760535087?text=Hi%20Khalid%2C%20hope%20you%27re%20doing%20well!%20I%27d%20love%20to%20connect%20and%20discuss%20collaborating%20on%20something%20meaningful."
+              target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" title="Chat on WhatsApp">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
                 </svg>
-                <span>Let's Talk on WhatsApp</span>
-                <span style="font-family: var(--font-mono);">→</span>
-              </a>
-              <a href="#expertise" class="btn btn-secondary">
-                <span>See What I Build</span>
-              </a>
-            </div>
-
-            <div class="hero-social-row">
-              <a href="https://github.com/RoushanKhalid" target="_blank" rel="noopener noreferrer"
-                class="hero-social-link">GitHub</a>
-              <span class="sep">/</span>
-              <a href="https://linkedin.com/in/sk-roushan-khalid" target="_blank" rel="noopener noreferrer"
-                class="hero-social-link">LinkedIn</a>
-              <span class="sep">/</span>
-              <button type="button" class="hero-social-link contact-copy-btn" data-copy="skroushankhalid.17@gmail.com"
-                title="Copy Email Address">Copy Email</button>
-            </div>
-
-            <div class="hero-profile-highlights" aria-label="Core engineering domains">
-              <div class="hero-highlights-track">
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">GeoTech</span>
-                  <span class="hero-highlight-label">GIS &amp; GeoAI</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">AgriTech</span>
-                  <span class="hero-highlight-label">Agri Sys</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">AI / ML</span>
-                  <span class="hero-highlight-label">Applied AI</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">Cloud</span>
-                  <span class="hero-highlight-label">Cloud &amp; Ops</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">Data Eng</span>
-                  <span class="hero-highlight-label">Pipelines</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">SaaS</span>
-                  <span class="hero-highlight-label">B2B Apps</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">HealthTech</span>
-                  <span class="hero-highlight-label">Health Sys</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">MarTech</span>
-                  <span class="hero-highlight-label">Growth Ops</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">Mobility</span>
-                  <span class="hero-highlight-label">RideTech</span>
-                </div>
-                <div class="hero-highlight-item">
-                  <span class="hero-highlight-num">EduTech</span>
-                  <span class="hero-highlight-label">Ed Systems</span>
-                </div>
-                <!-- Duplicate set for seamless left-to-right loop -->
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">GeoTech</span>
-                  <span class="hero-highlight-label">GIS &amp; GeoAI</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">AgriTech</span>
-                  <span class="hero-highlight-label">Agri Sys</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">AI / ML</span>
-                  <span class="hero-highlight-label">Applied AI</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">Cloud</span>
-                  <span class="hero-highlight-label">Cloud &amp; Ops</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">Data Eng</span>
-                  <span class="hero-highlight-label">Pipelines</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">SaaS</span>
-                  <span class="hero-highlight-label">B2B Apps</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">HealthTech</span>
-                  <span class="hero-highlight-label">Health Sys</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">MarTech</span>
-                  <span class="hero-highlight-label">Growth Ops</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">Mobility</span>
-                  <span class="hero-highlight-label">RideTech</span>
-                </div>
-                <div class="hero-highlight-item" aria-hidden="true">
-                  <span class="hero-highlight-num">EduTech</span>
-                  <span class="hero-highlight-label">Ed Systems</span>
-                </div>
-              </div>
-            </div>
+              <span>Let's Talk on WhatsApp</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#expertise" class="btn btn-ghost btn-lg">
+              <span>See What I Build</span>
+              <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
           </div>
 
+          <ul class="hero-links">
+            <li><a href="https://github.com/RoushanKhalid" target="_blank" rel="noopener noreferrer"
+                class="hero-link">GitHub <span aria-hidden="true">&nearr;</span></a></li>
+            <li><a href="https://linkedin.com/in/sk-roushan-khalid" target="_blank" rel="noopener noreferrer"
+                class="hero-link">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+            <li><button type="button" class="hero-link contact-copy-btn" data-copy="skroushankhalid.17@gmail.com"
+                title="Copy Email Address">Copy Email</button></li>
+          </ul>
         </div>
 
-        <!-- Full-Width Current Focus Strip (Unified End-to-End Viewport Anchor) -->
-        <div class="hero-focus-strip">
-          <div class="hero-focus-head">
-            <span class="hero-focus-dot"></span>
-            <span class="hero-focus-label">Current Focus</span>
+        <!-- Portrait column: framed stage photo with a caption tab -->
+        <figure class="hero-portrait">
+          <img src="assets/images/slider-1-1-forest.png" alt="" class="hero-portrait-globe" width="1005" height="942"
+            aria-hidden="true" decoding="async" />
+          <div class="hero-portrait-frame">
+            <img src="assets/images/stage-campaignflow.jpg" alt="Sk. Roushan Khalid presenting CampaignFlow on stage"
+              class="hero-portrait-img" width="800" height="800" loading="eager" fetchpriority="high"
+              decoding="async" />
           </div>
-          <div class="hero-focus-tags">
-            <span class="hero-focus-tag">Applied AI &amp; LLM Systems</span>
-            <span class="hero-focus-tag">Platform-Level Backend</span>
-            <span class="hero-focus-tag">Cloud Infrastructure</span>
-            <span class="hero-focus-tag">Distributed Systems</span>
-          </div>
-        </div>
+          <figcaption class="hero-portrait-caption">
+            <span class="hero-caption-label">On stage</span>
+            <span class="hero-caption-text">Presenting CampaignFlow</span>
+          </figcaption>
+        </figure>
 
+      </div>
+
+      <!-- Current focus -->
+      <div class="container-content">
+        <div class="hero-focus">
+          <span class="hero-focus-label">Current Focus</span>
+          <ul class="hero-focus-list">
+            <li>Applied AI &amp; LLM Systems</li>
+            <li>Platform-Level Backend</li>
+            <li>Cloud Infrastructure</li>
+            <li>Distributed Systems</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Domains ticker (the second set repeats the first for a seamless loop) -->
+      <div class="hero-ticker" aria-label="Core engineering domains">
+        <ul class="hero-ticker-track">
+          <li class="hero-ticker-item"><span class="hero-ticker-name">GeoTech</span><span class="hero-ticker-label">GIS &amp; GeoAI</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">AgriTech</span><span class="hero-ticker-label">Agri Sys</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">AI / ML</span><span class="hero-ticker-label">Applied AI</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">Cloud</span><span class="hero-ticker-label">Cloud &amp; Ops</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">Data Eng</span><span class="hero-ticker-label">Pipelines</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">SaaS</span><span class="hero-ticker-label">B2B Apps</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">HealthTech</span><span class="hero-ticker-label">Health Sys</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">MarTech</span><span class="hero-ticker-label">Growth Ops</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">Mobility</span><span class="hero-ticker-label">RideTech</span></li>
+          <li class="hero-ticker-item"><span class="hero-ticker-name">EduTech</span><span class="hero-ticker-label">Ed Systems</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">GeoTech</span><span class="hero-ticker-label">GIS &amp; GeoAI</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">AgriTech</span><span class="hero-ticker-label">Agri Sys</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">AI / ML</span><span class="hero-ticker-label">Applied AI</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">Cloud</span><span class="hero-ticker-label">Cloud &amp; Ops</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">Data Eng</span><span class="hero-ticker-label">Pipelines</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">SaaS</span><span class="hero-ticker-label">B2B Apps</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">HealthTech</span><span class="hero-ticker-label">Health Sys</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">MarTech</span><span class="hero-ticker-label">Growth Ops</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">Mobility</span><span class="hero-ticker-label">RideTech</span></li>
+          <li class="hero-ticker-item" aria-hidden="true"><span class="hero-ticker-name">EduTech</span><span class="hero-ticker-label">Ed Systems</span></li>
+        </ul>
       </div>
     </section>
 
@@ -459,7 +399,7 @@
               tech competitions.</p>
           </div>
           <img src="assets/images/product_trajectory_forest.png"
-            alt="Product engineering and milestone trajectory illustration" class="section-header-art" loading="lazy" decoding="async" />
+            alt="Product engineering and milestone trajectory illustration" class="section-header-art" width="324" height="243" loading="lazy" decoding="async" />
         </div>
 
         <div class="trajectory-split-layout">
@@ -702,7 +642,7 @@
             <h2 class="section-headline">From product ideas to working software.</h2>
             <p class="section-sub">Four main areas I work across to build complete, useful, and reliable products.</p>
           </div>
-          <img src="assets/images/slider-1-forest.png" alt="AI and software systems neural illustration"
+          <img src="assets/images/slider-1-forest.png" alt="AI and software systems neural illustration" width="324" height="304"
             class="section-header-art" loading="lazy" decoding="async" />
         </div>
 
@@ -829,7 +769,7 @@
           </div>
           <img src="assets/images/systems-cloud-forest.png"
             alt="Distributed cloud infrastructure and API systems illustration" class="section-header-art"
-            loading="lazy" decoding="async" />
+            width="324" height="243" loading="lazy" decoding="async" />
         </div>
 
         <div class="impact-editorial-grid">
@@ -990,7 +930,7 @@
           </div>
 
           <!-- Right Column: Direct Message Form -->
-          <form id="contactForm" class="contact-form-card" autocomplete="off">
+          <form id="contactForm" class="contact-form-card">
             <div>
               <div class="contact-form-title">Send a Direct Message</div>
               <p class="contact-form-subtitle">
@@ -1001,11 +941,11 @@
             <div class="form-row-split">
               <div class="form-group">
                 <label for="contactName">Your Name</label>
-                <input type="text" id="contactName" class="form-control" placeholder="Alex / Sam" required />
+                <input type="text" id="contactName" class="form-control" placeholder="Alex / Sam" autocomplete="name" required />
               </div>
               <div class="form-group">
                 <label for="contactEmail">Your Email</label>
-                <input type="email" id="contactEmail" class="form-control" placeholder="alex@company.com" required />
+                <input type="email" id="contactEmail" class="form-control" placeholder="alex@company.com" autocomplete="email" required />
               </div>
             </div>
 
@@ -1043,7 +983,7 @@
 
             <div id="formStatus" class="form-status" aria-live="polite"></div>
 
-            <div class="contact-response-status" style="width: 100%; justify-content: center;">
+            <div class="contact-response-status">
               <span class="nav-live-dot"></span> Available &bull; Typically responds within a few hours (UTC+6)
             </div>
           </form>
@@ -1091,7 +1031,7 @@
   </button>
 
   <!-- SCRIPTS -->
-  <script src="assets/js/script.js?v=13"></script>
+  <script src="assets/js/script.js?v=20"></script>
 </body>
 
 </html>

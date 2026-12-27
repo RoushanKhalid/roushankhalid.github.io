@@ -1,12 +1,15 @@
 /* ============================================================
    SK. ROUSHAN KHALID : EDITORIAL INTERACTION ENGINE
    Modern Editorial × Swiss Minimalism
-   Navigation, Dhaka Live Time, Toast System, Clipboard Utility,
+   Navigation, Toast System, Clipboard Utility,
    and Restrained Scroll Progress
    ============================================================ */
 
 (function () {
   'use strict';
+
+  // The Node dev server (server.js) exposes POST /contact; the static GitHub Pages build does not
+  const IS_LOCAL_DEV = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
   /* ===========================
      TOAST NOTIFICATION UTILITY
@@ -20,10 +23,8 @@
     toast.setAttribute('role', 'status');
 
     const defaultIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-    toast.innerHTML = `
-      <span style="display:flex;align-items:center;">${defaultIcon}</span>
-      <span>${message}</span>
-    `;
+    toast.innerHTML = `<span style="display:flex;align-items:center;">${defaultIcon}</span><span></span>`;
+    toast.lastElementChild.textContent = message;
 
     container.appendChild(toast);
 
@@ -38,53 +39,34 @@
   /* ===========================
      CLIPBOARD COPY UTILITY
   =========================== */
-  async function copyToClipboard(text, successMessage) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-999999px';
-        textarea.style.top = '-999999px';
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-      }
-      showToast(successMessage || 'Copied to clipboard');
-    } catch (err) {
-      console.warn('Copy failed:', err);
-      showToast('Could not copy to clipboard');
-    }
+  function legacyCopy(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-999999px';
+    textarea.style.top = '-999999px';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
   }
 
-  /* ===========================
-     LIVE DHAKA CLOCK (UTC+6)
-  =========================== */
-  function initDhakaClock() {
-    const el = document.getElementById('dhakaTime');
-    if (!el) return;
-
-    function updateTime() {
+  async function copyToClipboard(text, successMessage) {
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
       try {
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('en-US', {
-          timeZone: 'Asia/Dhaka',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true
-        });
-        el.textContent = `Dhaka, BD • ${timeStr}`;
-      } catch (err) {
-        el.textContent = 'Dhaka, BD (UTC+6)';
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (_) {
+        // Permission denied or document not focused: try the legacy path below
       }
     }
-
-    updateTime();
-    setInterval(updateTime, 1000);
+    if (!copied) {
+      try { copied = legacyCopy(text); } catch (_) { copied = false; }
+    }
+    showToast(copied ? (successMessage || 'Copied to clipboard') : `Could not copy. Email: ${text}`);
   }
 
   /* ===========================
@@ -116,10 +98,10 @@
 
         if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
           navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${sectionId}`) {
-              link.classList.add('active');
-            }
+            const isActive = link.getAttribute('href') === `#${sectionId}`;
+            link.classList.toggle('active', isActive);
+            if (isActive) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
           });
         }
       });
@@ -130,33 +112,26 @@
 
     // Mobile Menu
     if (navToggle && navLinksContainer) {
-      navToggle.addEventListener('click', () => {
-        const isOpen = navLinksContainer.classList.toggle('open');
+      const setMenuOpen = (isOpen) => {
+        navLinksContainer.classList.toggle('open', isOpen);
         navToggle.classList.toggle('open', isOpen);
         navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
+      };
+      const isMenuOpen = () => navLinksContainer.classList.contains('open');
+
+      navToggle.addEventListener('click', () => setMenuOpen(!isMenuOpen()));
 
       navLinksContainer.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          navLinksContainer.classList.remove('open');
-          navToggle.classList.remove('open');
-          navToggle.setAttribute('aria-expanded', 'false');
-        });
+        link.addEventListener('click', () => setMenuOpen(false));
       });
 
       document.addEventListener('click', (e) => {
-        if (!nav.contains(e.target) && navLinksContainer.classList.contains('open')) {
-          navLinksContainer.classList.remove('open');
-          navToggle.classList.remove('open');
-          navToggle.setAttribute('aria-expanded', 'false');
-        }
+        if (isMenuOpen() && !nav.contains(e.target)) setMenuOpen(false);
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && navLinksContainer.classList.contains('open')) {
-          navLinksContainer.classList.remove('open');
-          navToggle.classList.remove('open');
-          navToggle.setAttribute('aria-expanded', 'false');
+        if (e.key === 'Escape' && isMenuOpen()) {
+          setMenuOpen(false);
           navToggle.focus();
         }
       });
@@ -278,248 +253,6 @@
   }
 
   /* ===========================
-     EDITORIAL SWISS & AI/SYSTEMS FLOATING GLYPHS
-     (Bespoke drifting telemetry marks, no generic particle web)
-  =========================== */
-  function initHeroParticles() {
-    const canvas = document.getElementById('heroParticles');
-    const hero = document.getElementById('hero');
-    if (!canvas || !hero) return;
-
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    let glyphs = [];
-    let rafId = null;
-
-    const tokens = [
-      'Software Systems', 'Product Engineering', 'Backend APIs', 'Smart System Design',
-      'Applied AI/ML', 'Document Search', 'Scalable APIs', 'Data Architecture',
-      'Async Workflows', 'Reliable Deployment', 'Offline Sync', 'Data Pipelines',
-      'Clean Architecture', 'Reliability', 'Scalability', 'Problem Solving'
-    ];
-    const palette = [
-      'rgba(36, 60, 53, 0.34)',   // Forest
-      'rgba(27, 79, 66, 0.32)',   // Forest Vivid
-      'rgba(47, 90, 56, 0.28)',   // Sage Deep
-      'rgba(5, 150, 105, 0.30)'   // Emerald
-    ];
-
-    function createGlyph(randomY = true) {
-      const label = tokens[Math.floor(Math.random() * tokens.length)];
-      return {
-        x: Math.random() * width,
-        y: randomY ? Math.random() * height : height + 24,
-        label,
-        size: 10.5 + Math.random() * 2.5,
-        vy: -0.22 - Math.random() * 0.24,
-        vx: (Math.random() - 0.5) * 0.14,
-        angle: (Math.random() - 0.5) * 0.12,
-        vAngle: (Math.random() - 0.5) * 0.0012,
-        phase: Math.random() * Math.PI * 2,
-        color: palette[Math.floor(Math.random() * palette.length)]
-      };
-    }
-
-    function resize() {
-      const rect = hero.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const targetCount = width < 640 ? 14 : 24;
-      glyphs = Array.from({ length: targetCount }, () => createGlyph(true));
-    }
-
-    function drawGlyph(g) {
-      const edgeFade = Math.min(1, Math.min(g.y / 70, (height - g.y) / 70));
-      if (edgeFade <= 0.02) return;
-
-      ctx.save();
-      ctx.translate(g.x, g.y);
-      ctx.rotate(g.angle);
-      ctx.globalAlpha = Math.max(0, edgeFade);
-      ctx.font = `600 ${g.size.toFixed(1)}px "IBM Plex Mono", monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      const textW = ctx.measureText(g.label).width;
-      const padX = 7;
-      const boxW = textW + padX * 2;
-      const boxH = g.size + 8;
-
-      ctx.strokeStyle = g.color;
-      ctx.lineWidth = 0.8;
-      ctx.beginPath();
-      if (ctx.roundRect) {
-        ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, 3);
-      } else {
-        ctx.rect(-boxW / 2, -boxH / 2, boxW, boxH);
-      }
-      ctx.stroke();
-
-      ctx.fillStyle = g.color;
-      ctx.fillText(g.label, 0, 0.5);
-      ctx.restore();
-    }
-
-    function tick() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < glyphs.length; i++) {
-        const g = glyphs[i];
-        g.phase += 0.014;
-        g.x += g.vx + Math.sin(g.phase) * 0.14;
-        g.y += g.vy;
-        g.angle += g.vAngle;
-
-        if (g.y < -20) {
-          glyphs[i] = createGlyph(false);
-          continue;
-        }
-        if (g.x < -20) g.x = width + 20;
-        if (g.x > width + 20) g.x = -20;
-
-        drawGlyph(g);
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      } else if (!document.hidden && !rafId) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    });
-
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
-    rafId = window.requestAnimationFrame(tick);
-  }
-
-  /* ===========================
-     PAGE-WIDE RANDOM WANDERING GLOBE
-  =========================== */
-  function initRandomGlobe() {
-    const globe = document.getElementById('pageBgGlobe');
-    if (!globe) return;
-
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      globe.style.transform = 'translate3d(calc(50vw - 50%), calc(50vh - 50%), 0)';
-      return;
-    }
-
-    let vw = window.innerWidth;
-    let vh = window.innerHeight;
-    let x = vw * 0.35 + (Math.random() - 0.5) * vw * 0.25;
-    let y = vh * 0.4 + (Math.random() - 0.5) * vh * 0.25;
-    let wanderAngle = Math.random() * Math.PI * 2;
-    let vx = Math.cos(wanderAngle) * 0.55;
-    let vy = Math.sin(wanderAngle) * 0.55;
-    let rot = Math.random() * 360;
-    const rotSpeed = 0.055;
-    let rafId = null;
-
-    function onResize() {
-      vw = window.innerWidth;
-      vh = window.innerHeight;
-    }
-
-    function step() {
-      const size = globe.offsetWidth || 340;
-
-      // Random organic steering so it never follows a fixed orbit
-      wanderAngle += (Math.random() - 0.5) * 0.09;
-      const speed = 0.65;
-      const targetVx = Math.cos(wanderAngle) * speed;
-      const targetVy = Math.sin(wanderAngle) * speed;
-
-      vx += (targetVx - vx) * 0.025;
-      vy += (targetVy - vy) * 0.025;
-
-      // Soft boundary steering so it roams the whole screen without disappearing
-      const pad = size * 0.2;
-      if (x < -pad) {
-        vx += 0.04;
-        wanderAngle = (Math.random() - 0.5) * 1.2;
-      } else if (x > vw - size + pad) {
-        vx -= 0.04;
-        wanderAngle = Math.PI + (Math.random() - 0.5) * 1.2;
-      }
-      if (y < -pad) {
-        vy += 0.04;
-        wanderAngle = Math.PI * 0.5 + (Math.random() - 0.5) * 1.2;
-      } else if (y > vh - size + pad) {
-        vy -= 0.04;
-        wanderAngle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.2;
-      }
-
-      x += vx;
-      y += vy;
-      rot = (rot + rotSpeed) % 360;
-
-      globe.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
-      rafId = window.requestAnimationFrame(step);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      } else if (!document.hidden && !rafId) {
-        rafId = window.requestAnimationFrame(step);
-      }
-    });
-
-    window.addEventListener('resize', onResize, { passive: true });
-    rafId = window.requestAnimationFrame(step);
-  }
-
-  /* ===========================
-     SUBTLE GREEN CURSOR GLOW
-  =========================== */
-  function initCursorGlow() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const root = document.documentElement;
-    let rafPending = false;
-    let clientX = 0;
-    let clientY = 0;
-
-    function updateGlow() {
-      rafPending = false;
-      root.style.setProperty('--cursor-x', `${clientX}px`);
-      root.style.setProperty('--cursor-y', `${clientY}px`);
-      root.style.setProperty('--cursor-opacity', '1');
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      clientX = e.clientX;
-      clientY = e.clientY;
-      if (!rafPending) {
-        rafPending = true;
-        window.requestAnimationFrame(updateGlow);
-      }
-    }, { passive: true });
-
-    document.addEventListener('mouseleave', () => {
-      root.style.setProperty('--cursor-opacity', '0');
-    }, { passive: true });
-  }
-
-  /* ===========================
      DIRECT CONTACT FORM (WHATSAPP DEFAULT + EMAIL)
   =========================== */
   function initContactForm() {
@@ -537,11 +270,19 @@
       if (!form.reportValidity() || !name || !email || !message) {
         if (statusEl) {
           statusEl.innerHTML = '<span style="color:#B3261E;">Please fill out all required fields.</span>';
+          statusEl.dataset.state = 'error';
         }
         return null;
       }
       return { name, email, subject: subject || 'Portfolio Inquiry', message };
     }
+
+    form.addEventListener('input', () => {
+      if (statusEl && statusEl.dataset.state === 'error') {
+        statusEl.textContent = '';
+        delete statusEl.dataset.state;
+      }
+    });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -564,13 +305,16 @@
       const waUrl = `https://wa.me/8801760535087?text=${encodeURIComponent(waBody)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-      fetch('/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, date: new Date().toISOString() })
-      }).catch(() => {});
+      if (IS_LOCAL_DEV) {
+        fetch('/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, date: new Date().toISOString() })
+        }).catch(() => {});
+      }
 
       if (statusEl) {
+        delete statusEl.dataset.state;
         statusEl.innerHTML = `<span style="color:var(--forest); font-weight:600;">Opening WhatsApp... <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--forest); text-decoration:underline;">Click here if it didn't open</a>.</span>`;
       }
     });
@@ -598,6 +342,7 @@
         window.location.href = mailtoUrl;
 
         if (statusEl) {
+          delete statusEl.dataset.state;
           statusEl.innerHTML = `<span style="color:var(--forest); font-weight:600;">Opening your email client... <a href="${mailtoUrl}" style="color:var(--forest); text-decoration:underline;">Click here if it didn't open</a>.</span>`;
         }
       });
@@ -608,16 +353,12 @@
      INITIALIZE ON DOM READY
   =========================== */
   function init() {
-    initDhakaClock();
     initNavigation();
     initCopyButtons();
     initScrollProgress();
     initBackToTop();
     initFloatingWhatsApp();
     initScrollAnimations();
-    initHeroParticles();
-    initRandomGlobe();
-    initCursorGlow();
     initContactForm();
   }
 
