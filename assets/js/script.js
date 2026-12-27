@@ -253,6 +253,233 @@
   }
 
   /* ===========================
+     HERO FLOATING TAGS
+     Drifting outlined labels behind the hero. They fade to a faint ghost
+     while passing behind the text column so the copy always stays crisp.
+  =========================== */
+  function initHeroParticles() {
+    const canvas = document.getElementById('heroParticles');
+    const hero = document.getElementById('hero');
+    const copy = hero && hero.querySelector('.hero-copy');
+    if (!canvas || !hero) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let glyphs = [];
+    let rafId = null;
+    let heroVisible = true;
+    let copyRect = null; // text column, in canvas coordinates
+
+    const tokens = [
+      'Software Systems', 'Product Engineering', 'Backend APIs', 'Smart System Design',
+      'Applied AI/ML', 'Document Search', 'Scalable APIs', 'Data Architecture',
+      'Async Workflows', 'Reliable Deployment', 'Offline Sync', 'Data Pipelines',
+      'Clean Architecture', 'Reliability', 'Scalability', 'Problem Solving'
+    ];
+    const palette = [
+      'rgba(12, 90, 64, 0.34)',    // forest
+      'rgba(10, 122, 82, 0.32)',   // vivid forest
+      'rgba(18, 160, 106, 0.3)',   // bright forest
+      'rgba(31, 122, 79, 0.3)'     // mint deep
+    ];
+
+    function createGlyph(randomY = true) {
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : height + 24,
+        label: tokens[Math.floor(Math.random() * tokens.length)],
+        size: 10.5 + Math.random() * 2,
+        vy: -0.18 - Math.random() * 0.2,
+        vx: (Math.random() - 0.5) * 0.12,
+        angle: (Math.random() - 0.5) * 0.1,
+        vAngle: (Math.random() - 0.5) * 0.001,
+        phase: Math.random() * Math.PI * 2,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      };
+    }
+
+    function measureCopy() {
+      if (!copy) { copyRect = null; return; }
+      const h = hero.getBoundingClientRect();
+      const c = copy.getBoundingClientRect();
+      const pad = 28;
+      copyRect = { x1: c.left - h.left - pad, y1: c.top - h.top - pad, x2: c.right - h.left + pad, y2: c.bottom - h.top + pad };
+    }
+
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      measureCopy();
+
+      const targetCount = width < 640 ? 8 : 16;
+      if (glyphs.length !== targetCount) {
+        glyphs = Array.from({ length: targetCount }, () => createGlyph(true));
+      } else {
+        glyphs.forEach(g => {
+          if (g.x > width + 20) g.x = Math.random() * width;
+          if (g.y > height + 24) g.y = Math.random() * height;
+        });
+      }
+    }
+
+    // 1 in open space, easing down to 0.12 behind the text column
+    function copyFade(x, y) {
+      if (!copyRect) return 1;
+      const dx = Math.max(copyRect.x1 - x, 0, x - copyRect.x2);
+      const dy = Math.max(copyRect.y1 - y, 0, y - copyRect.y2);
+      const d = Math.hypot(dx, dy);
+      return 0.12 + 0.88 * Math.min(1, d / 60);
+    }
+
+    function drawGlyph(g) {
+      const edgeFade = Math.min(1, Math.min(g.y / 70, (height - g.y) / 70));
+      const alpha = Math.max(0, edgeFade) * copyFade(g.x, g.y);
+      if (alpha <= 0.02) return;
+
+      ctx.save();
+      ctx.translate(g.x, g.y);
+      ctx.rotate(g.angle);
+      ctx.globalAlpha = alpha;
+      ctx.font = `500 ${g.size.toFixed(1)}px "Geist Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const boxW = ctx.measureText(g.label).width + 14;
+      const boxH = g.size + 9;
+      ctx.strokeStyle = g.color;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, boxH / 2);
+      else ctx.rect(-boxW / 2, -boxH / 2, boxW, boxH);
+      ctx.stroke();
+
+      ctx.fillStyle = g.color;
+      ctx.fillText(g.label, 0, 0.5);
+      ctx.restore();
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < glyphs.length; i++) {
+        const g = glyphs[i];
+        g.phase += 0.012;
+        g.x += g.vx + Math.sin(g.phase) * 0.12;
+        g.y += g.vy;
+        g.angle += g.vAngle;
+        if (g.y < -20) { glyphs[i] = createGlyph(false); continue; }
+        if (g.x < -60) g.x = width + 60;
+        if (g.x > width + 60) g.x = -60;
+        drawGlyph(g);
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    // Run only while the tab is visible and the hero is on screen
+    function syncLoop() {
+      const shouldRun = !document.hidden && heroVisible;
+      if (!shouldRun && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (shouldRun && !rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    document.addEventListener('visibilitychange', syncLoop);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        heroVisible = entries[0].isIntersecting;
+        syncLoop();
+      }).observe(hero);
+    }
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 150);
+    }, { passive: true });
+    // re-measure once web fonts settle (the text column changes size)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureCopy);
+    resize();
+    syncLoop();
+  }
+
+  /* ===========================
+     PAGE-WIDE WANDERING GLOBE
+     Roams the viewport behind the content (see .page-globe in style.css)
+  =========================== */
+  function initRandomGlobe() {
+    const globe = document.getElementById('pageBgGlobe');
+    if (!globe) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      globe.style.transform = 'translate3d(calc(70vw - 50%), calc(30vh - 50%), 0)';
+      return;
+    }
+
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let x = vw * 0.55 + (Math.random() - 0.5) * vw * 0.2;
+    let y = vh * 0.3 + (Math.random() - 0.5) * vh * 0.2;
+    let wanderAngle = Math.random() * Math.PI * 2;
+    let vx = Math.cos(wanderAngle) * 0.45;
+    let vy = Math.sin(wanderAngle) * 0.45;
+    let rot = Math.random() * 360;
+    let rafId = null;
+
+    function step() {
+      const size = globe.offsetWidth || 340;
+
+      // organic steering so it never follows a fixed orbit
+      wanderAngle += (Math.random() - 0.5) * 0.08;
+      const speed = 0.5;
+      vx += (Math.cos(wanderAngle) * speed - vx) * 0.025;
+      vy += (Math.sin(wanderAngle) * speed - vy) * 0.025;
+
+      // soft walls keep it roaming the screen without leaving it
+      const pad = size * 0.2;
+      if (x < -pad) { vx += 0.04; wanderAngle = (Math.random() - 0.5) * 1.2; }
+      else if (x > vw - size + pad) { vx -= 0.04; wanderAngle = Math.PI + (Math.random() - 0.5) * 1.2; }
+      if (y < -pad) { vy += 0.04; wanderAngle = Math.PI * 0.5 + (Math.random() - 0.5) * 1.2; }
+      else if (y > vh - size + pad) { vy -= 0.04; wanderAngle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.2; }
+
+      x += vx;
+      y += vy;
+      rot = (rot + 0.05) % 360;
+
+      globe.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+    }, { passive: true });
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  /* ===========================
      DIRECT CONTACT FORM (WHATSAPP DEFAULT + EMAIL)
   =========================== */
   function initContactForm() {
@@ -359,6 +586,8 @@
     initBackToTop();
     initFloatingWhatsApp();
     initScrollAnimations();
+    initHeroParticles();
+    initRandomGlobe();
     initContactForm();
   }
 

@@ -121,16 +121,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
   <meta name="theme-color" content="#F7F8F5" />
 
-  <!-- Google Fonts: DM Serif Display + Inter + IBM Plex Mono -->
+  <!-- Google Fonts: Bricolage Grotesque (display) + Instrument Serif italic (accents) + Geist + Geist Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@1&display=swap"
     rel="stylesheet" />
 
   <!-- Main Stylesheet -->
   <link rel="preload" as="image" href="assets/images/stage-campaignflow.jpg" />
-  <link rel="stylesheet" href="assets/css/style.css?v=200" />
+  <link rel="stylesheet" href="assets/css/style.css?v=210" />
 </head>
 
 <body>
@@ -181,6 +181,10 @@
     </nav>
   </header>
 
+  <!-- WANDERING BACKGROUND GLOBE (sits behind the page content) -->
+  <img src="assets/images/slider-1-1-forest.png" alt="" class="page-globe" id="pageBgGlobe" width="1005" height="942"
+    aria-hidden="true" decoding="async" />
+
   <!-- MAIN CONTENT CONTAINER -->
   <main id="mainContent">
 
@@ -188,6 +192,7 @@
          01. HERO SECTION
     ============================ -->
     <section class="hero" id="hero" aria-labelledby="heroName">
+      <canvas id="heroParticles" class="hero-particles" aria-hidden="true"></canvas>
       <div class="container-content hero-inner">
 
         <!-- Copy column: who, what, and how to reach -->
@@ -241,8 +246,6 @@
 
         <!-- Portrait column: framed stage photo with a caption tab -->
         <figure class="hero-portrait">
-          <img src="assets/images/slider-1-1-forest.png" alt="" class="hero-portrait-globe" width="1005" height="942"
-            aria-hidden="true" decoding="async" />
           <div class="hero-portrait-frame">
             <img src="assets/images/stage-campaignflow.jpg" alt="Sk. Roushan Khalid presenting CampaignFlow on stage"
               class="hero-portrait-img" width="800" height="800" loading="eager" fetchpriority="high"
@@ -1031,7 +1034,7 @@
   </button>
 
   <!-- SCRIPTS -->
-  <script src="assets/js/script.js?v=20"></script>
+  <script src="assets/js/script.js?v=21"></script>
 </body>
 
 </html>
