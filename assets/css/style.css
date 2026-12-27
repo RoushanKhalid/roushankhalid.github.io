@@ -3278,6 +3278,63 @@ select.form-control {
   }
 }
 
+/* Phones: let text use the full column width */
+@media (max-width: 640px) {
+  .hero-intro-p {
+    max-width: none;
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+
+  /* The art sits beside the heading only; the intro runs full width below */
+  .section-header-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    row-gap: 0;
+  }
+
+  .section-header-split > div {
+    display: contents;
+  }
+
+  .section-header-split .section-tag {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .section-header-split .section-headline {
+    grid-column: 1;
+  }
+
+  .section-header-split .section-header-art {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+  }
+
+  .section-header-split .section-sub {
+    grid-column: 1 / -1;
+  }
+
+  .section-sub,
+  .contact-subtext,
+  .contact-form-subtitle,
+  .journey-desc,
+  .milestone-info,
+  .expertise-desc,
+  .deliverable-text,
+  .impact-col-body p {
+    text-wrap: pretty;
+  }
+}
+
+/* Sized to the column so the five balanced lines reach the right edge */
+@media (max-width: 430px) {
+  .hero-intro-p {
+    font-size: min(calc((100vw - 2rem) / 18), 1.25rem);
+  }
+}
+
 /* Phones: comfortable tap targets */
 @media (max-width: 640px) {
   .journey-org strong {

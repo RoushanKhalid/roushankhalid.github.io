@@ -569,6 +569,16 @@
     const emailBtn = document.getElementById('sendEmailBtn');
     if (!form) return;
 
+    // How each topic reads inside a sentence
+    const TOPIC_PHRASES = {
+      'Software / Product Engineering Role': ' about a software or product engineering role',
+      'Backend & API Development': ' about backend and API development',
+      'Applied AI / ML Engineering': ' about applied AI and machine learning work',
+      'Research Collaboration': ' about a research collaboration'
+    };
+    const introLine = (data) =>
+      `My name is ${data.name}. I found your portfolio and wanted to get in touch${TOPIC_PHRASES[data.subject] || ''}.`;
+
     function getValidatedPayload() {
       const name = document.getElementById('contactName').value.trim();
       const email = document.getElementById('contactEmail').value.trim();
@@ -577,7 +587,7 @@
 
       if (!form.reportValidity() || !name || !email || !message) {
         if (statusEl) {
-          statusEl.innerHTML = '<span style="color:#B3261E;">Please fill out all required fields.</span>';
+          statusEl.innerHTML = '<span style="color:#B3261E;">Please complete all fields before sending.</span>';
           statusEl.dataset.state = 'error';
         }
         return null;
@@ -600,14 +610,14 @@
       const waBody = [
         'Hi Khalid,',
         '',
-        `I'm reaching out from your portfolio regarding *${data.subject}*.`,
+        introLine(data),
         '',
-        '*Message:*',
         data.message,
         '',
-        '*Contact Details:*',
-        `• Name: ${data.name}`,
-        `• Email: ${data.email}`
+        `You can also reach me at ${data.email}.`,
+        '',
+        'Best regards,',
+        data.name
       ].join('\n');
 
       const waUrl = `https://wa.me/8801760535087?text=${encodeURIComponent(waBody)}`;
@@ -623,7 +633,7 @@
 
       if (statusEl) {
         delete statusEl.dataset.state;
-        statusEl.innerHTML = `<span style="color:var(--forest); font-weight:600;">Opening WhatsApp... <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--forest); text-decoration:underline;">Click here if it didn't open</a>.</span>`;
+        statusEl.innerHTML = `<span style="color:var(--forest); font-weight:600;">Opening WhatsApp. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--forest); text-decoration:underline;">If nothing happens, open it here</a>.</span>`;
       }
     });
 
@@ -632,18 +642,17 @@
         const data = getValidatedPayload();
         if (!data) return;
 
-        const emailSubject = `[Portfolio] ${data.subject} — ${data.name}`;
+        const emailSubject = `${data.subject === 'Other Inquiries' ? 'Portfolio Inquiry' : data.subject} | ${data.name}`;
         const emailBody = [
           'Hi Khalid,',
           '',
-          `I am reaching out via your portfolio regarding: ${data.subject}.`,
+          introLine(data),
           '',
-          'Message:',
           data.message,
           '',
           'Best regards,',
           data.name,
-          `Email: ${data.email}`
+          data.email
         ].join('\n');
 
         const mailtoUrl = `mailto:skroushankhalid.17@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
@@ -651,7 +660,7 @@
 
         if (statusEl) {
           delete statusEl.dataset.state;
-          statusEl.innerHTML = `<span style="color:var(--forest); font-weight:600;">Opening your email client... <a href="${mailtoUrl}" style="color:var(--forest); text-decoration:underline;">Click here if it didn't open</a>.</span>`;
+          statusEl.innerHTML = `<span style="color:var(--forest); font-weight:600;">Opening your email app. <a href="${mailtoUrl}" style="color:var(--forest); text-decoration:underline;">If nothing happens, open it here</a>.</span>`;
         }
       });
     }
