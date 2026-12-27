@@ -31,6 +31,10 @@ Personal portfolio of **Sk. Roushan Khalid** — AI & Software Engineer at **KPC
 └── tests/              # node:test checks for the pages and dev server
 ```
 
+## Hero Globe
+
+The 3D globe behind the portrait uses Three.js. The page loads the bundled `assets/js/globe.js` after everything else; edit `assets/js/globe.src.js` and rebuild with the two commands in its header. Visitors with reduced motion, data saver or no WebGL see the static artwork instead.
+
 ## Run Locally
 
 Using Node.js:

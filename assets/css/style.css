@@ -887,6 +887,63 @@ ul {
   will-change: transform;
 }
 
+/* 3D globe: replaces the rings and the drifting image once it is running */
+.hero-globe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(480px, 41vw, 590px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  display: none;
+}
+
+.hero-globe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-globe-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--forest);
+  padding: 0.15rem 0.3rem;
+  background: rgba(247, 248, 245, 0.85);
+  border-radius: var(--radius-xs);
+  margin: -0.5rem 0 0 0.6rem;
+}
+
+.has-globe .hero-globe {
+  display: block;
+  animation: hero-globe-in 1.2s ease both;
+}
+
+@keyframes hero-globe-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.has-globe .hero-stage-name,
+.has-globe .hero-stage-role,
+.has-globe .hero-highlight-item {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.has-globe .hero-stage::before,
+.has-globe .hero-orbit-system,
+.has-globe .hero-content-globe {
+  display: none;
+}
+
 .hero-orbit-system {
   position: absolute;
   inset: 0;
@@ -2378,19 +2435,24 @@ select.form-control {
   color: #FFFFFF;
 }
 
-/* Scroll reveal motion: Default visible for safety, graceful transition */
+/* Scroll reveal: script.js hides items below the fold, then animates them up */
 .reveal-pending {
   opacity: 0;
-  transform: translateY(14px);
 }
 
-.reveal-ready {
-  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+.journey-timeline::before {
+  transform-origin: top;
+  transition: transform 1.4s var(--ease);
 }
 
-.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
+.journey-timeline.line-pending::before {
+  transform: scaleY(0);
+}
+
+@media print {
+  .reveal-pending {
+    opacity: 1;
+  }
 }
 
 .hero-focus-tag {
@@ -2663,6 +2725,10 @@ select.form-control {
 
   .hero-social-row {
     order: 6;
+  }
+
+  .hero-globe {
+    width: min(540px, 98vw);
   }
 
   .hero-stage::before {

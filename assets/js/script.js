@@ -211,44 +211,44 @@
   }
 
   /* ===========================
-     RESTRAINED SCROLL REVEALS
-     (Safe: Never hides above-the-fold or if observer unavailable)
+     SCROLL REVEALS
+     Content rises into place in sequence as it is scrolled to.
+     (Safe: never hides what is already on screen, or if unsupported)
   =========================== */
   function initScrollAnimations() {
-    const targets = document.querySelectorAll(
-      '.section-header, .about-narrative-card, .about-pillars-card, .expertise-card, .impact-card-block, .trajectory-col-card, .contact-card-frame'
-    );
-    if (!targets.length) return;
-
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      targets.forEach(el => el.classList.add('is-revealed'));
-      return;
-    }
+    if (prefersReduced || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
-    const viewportH = window.innerHeight || document.documentElement.clientHeight;
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        el.classList.remove('reveal-pending');
-        el.classList.add('is-revealed');
-        obs.unobserve(el);
+    const targets = document.querySelectorAll([
+      '.section-tag', '.section-headline', '.section-sub', '.section-header-art',
+      '.about-narrative-card', '.about-mini-card', '.about-snapshot-item', '.about-tenet-item',
+      '.trajectory-col-card', '.journey-item', '.milestone-box',
+      '.expertise-card', '.impact-card-block',
+      '.contact-card-frame', '.contact-headline', '.contact-subtext', '.contact-quote-badge',
+      '.channel-card', '.contact-form-card'
+    ].join(','));
+    const timeline = document.querySelector('.journey-timeline');
+
+    const observer = new IntersectionObserver((entries) => {
+      let order = 0;
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        target.classList.remove('reveal-pending', 'line-pending');
+        if (target === timeline) return;
+        // Items that arrive together follow each other, top to bottom
+        target.animate(
+          [{ opacity: 0, transform: 'translateY(32px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 700, delay: Math.min(order++, 7) * 70, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+        );
       });
-    }, {
-      threshold: 0.08,
-      rootMargin: '0px 0px -32px 0px'
-    });
+    }, { rootMargin: '0px 0px -8% 0px' });
 
-    targets.forEach((el, idx) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > viewportH * 0.92) {
-        el.classList.add('reveal-ready', 'reveal-pending');
-        el.style.transitionDelay = `${(idx % 3) * 55}ms`;
-        observer.observe(el);
-      } else {
-        el.classList.add('is-revealed');
-      }
+    const fold = window.innerHeight * 0.92;
+    [...targets, timeline].forEach(el => {
+      if (!el || el.getBoundingClientRect().top <= fold) return;
+      el.classList.add(el === timeline ? 'line-pending' : 'reveal-pending');
+      observer.observe(el);
     });
   }
 
@@ -275,6 +275,7 @@
     let rafId = null;
     let heroVisible = true;
     let copyRect = null; // text column, in canvas coordinates
+    let globeArea = null; // 3D globe, in canvas coordinates (set once it is running)
 
     const tokens = [
       'Software Systems', 'Product Engineering', 'Backend APIs', 'Smart System Design',
@@ -283,10 +284,10 @@
       'Clean Architecture', 'Reliability', 'Scalability', 'Problem Solving'
     ];
     const palette = [
-      'rgba(36, 60, 53, 0.34)',   // Forest
-      'rgba(27, 79, 66, 0.32)',   // Forest Vivid
-      'rgba(47, 90, 56, 0.28)',   // Sage Deep
-      'rgba(5, 150, 105, 0.30)'   // Emerald
+      'rgba(36, 60, 53, 0.17)',   // Forest
+      'rgba(27, 79, 66, 0.16)',   // Forest Vivid
+      'rgba(47, 90, 56, 0.14)',   // Sage Deep
+      'rgba(5, 150, 105, 0.15)'   // Emerald
     ];
 
     function createGlyph(randomY = true) {
@@ -304,7 +305,22 @@
       };
     }
 
+    function measureGlobe() {
+      const globe = hero.querySelector('.hero-globe');
+      const r = globe && globe.getBoundingClientRect();
+      if (!r || !r.width) { globeArea = null; return; }
+      const h = hero.getBoundingClientRect();
+      globeArea = { x: r.left - h.left + r.width / 2, y: r.top - h.top + r.height / 2, r: r.width / 2 };
+    }
+
+    // Labels disappear before they reach the globe
+    function globeFade(x, y) {
+      if (!globeArea) return 1;
+      return Math.max(0, Math.min(1, (Math.hypot(x - globeArea.x, y - globeArea.y) - globeArea.r - 30) / 60));
+    }
+
     function measureCopy() {
+      measureGlobe();
       if (!copy) { copyRect = null; return; }
       const h = hero.getBoundingClientRect();
       let c = copy.getBoundingClientRect();
@@ -353,7 +369,7 @@
 
     function drawGlyph(g) {
       const edgeFade = Math.min(1, Math.min(g.y / 70, (height - g.y) / 70));
-      const alpha = Math.max(0, edgeFade) * copyFade(g.x, g.y);
+      const alpha = Math.max(0, edgeFade) * copyFade(g.x, g.y) * globeFade(g.x, g.y);
       if (alpha <= 0.02) return;
 
       ctx.save();
@@ -420,6 +436,7 @@
     }, { passive: true });
     // re-measure once web fonts settle (the text column changes size)
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureCopy);
+    window.addEventListener('heroglobe', measureGlobe);
     resize();
     syncLoop();
   }
@@ -485,6 +502,25 @@
       vh = window.innerHeight;
     }, { passive: true });
     rafId = window.requestAnimationFrame(step);
+  }
+
+  /* ===========================
+     HERO 3D GLOBE (Three.js, loaded after the page is ready)
+     Skipped for reduced motion and data saver: the original artwork stays
+  =========================== */
+  function initHeroGlobe() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+
+    const load = () => {
+      const script = document.createElement('script');
+      script.src = 'assets/js/globe.js?v=4';
+      script.async = true;
+      document.head.appendChild(script);
+    };
+    const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 300));
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
   }
 
   /* ===========================
@@ -628,6 +664,7 @@
     initScrollAnimations();
     initHeroParticles();
     initRandomGlobe();
+    initHeroGlobe();
     initCursorGlow();
     initContactForm();
   }
