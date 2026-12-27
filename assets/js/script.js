@@ -260,7 +260,7 @@
   function initHeroParticles() {
     const canvas = document.getElementById('heroParticles');
     const hero = document.getElementById('hero');
-    const copy = hero && hero.querySelector('.hero-copy');
+    const copy = hero && hero.querySelector('.hero-content');
     if (!canvas || !hero) return;
 
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -283,10 +283,10 @@
       'Clean Architecture', 'Reliability', 'Scalability', 'Problem Solving'
     ];
     const palette = [
-      'rgba(12, 90, 64, 0.34)',    // forest
-      'rgba(10, 122, 82, 0.32)',   // vivid forest
-      'rgba(18, 160, 106, 0.3)',   // bright forest
-      'rgba(31, 122, 79, 0.3)'     // mint deep
+      'rgba(36, 60, 53, 0.34)',   // Forest
+      'rgba(27, 79, 66, 0.32)',   // Forest Vivid
+      'rgba(47, 90, 56, 0.28)',   // Sage Deep
+      'rgba(5, 150, 105, 0.30)'   // Emerald
     ];
 
     function createGlyph(randomY = true) {
@@ -294,11 +294,11 @@
         x: Math.random() * width,
         y: randomY ? Math.random() * height : height + 24,
         label: tokens[Math.floor(Math.random() * tokens.length)],
-        size: 10.5 + Math.random() * 2,
-        vy: -0.18 - Math.random() * 0.2,
-        vx: (Math.random() - 0.5) * 0.12,
-        angle: (Math.random() - 0.5) * 0.1,
-        vAngle: (Math.random() - 0.5) * 0.001,
+        size: 10.5 + Math.random() * 2.5,
+        vy: -0.22 - Math.random() * 0.24,
+        vx: (Math.random() - 0.5) * 0.14,
+        angle: (Math.random() - 0.5) * 0.12,
+        vAngle: (Math.random() - 0.5) * 0.0012,
         phase: Math.random() * Math.PI * 2,
         color: palette[Math.floor(Math.random() * palette.length)]
       };
@@ -307,7 +307,16 @@
     function measureCopy() {
       if (!copy) { copyRect = null; return; }
       const h = hero.getBoundingClientRect();
-      const c = copy.getBoundingClientRect();
+      let c = copy.getBoundingClientRect();
+      // On tablets/phones the column is display: contents (zero box): use its children's combined area
+      if (!c.width || !c.height) {
+        const boxes = [...copy.children].map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
+        if (!boxes.length) { copyRect = null; return; }
+        c = {
+          left: Math.min(...boxes.map(r => r.left)), top: Math.min(...boxes.map(r => r.top)),
+          right: Math.max(...boxes.map(r => r.right)), bottom: Math.max(...boxes.map(r => r.bottom))
+        };
+      }
       const pad = 28;
       copyRect = { x1: c.left - h.left - pad, y1: c.top - h.top - pad, x2: c.right - h.left + pad, y2: c.bottom - h.top + pad };
     }
@@ -322,7 +331,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       measureCopy();
 
-      const targetCount = width < 640 ? 8 : 16;
+      const targetCount = width < 640 ? 14 : 24;
       if (glyphs.length !== targetCount) {
         glyphs = Array.from({ length: targetCount }, () => createGlyph(true));
       } else {
@@ -351,16 +360,16 @@
       ctx.translate(g.x, g.y);
       ctx.rotate(g.angle);
       ctx.globalAlpha = alpha;
-      ctx.font = `500 ${g.size.toFixed(1)}px "Geist Mono", monospace`;
+      ctx.font = `600 ${g.size.toFixed(1)}px "IBM Plex Mono", monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
       const boxW = ctx.measureText(g.label).width + 14;
-      const boxH = g.size + 9;
+      const boxH = g.size + 8;
       ctx.strokeStyle = g.color;
       ctx.lineWidth = 0.8;
       ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, boxH / 2);
+      if (ctx.roundRect) ctx.roundRect(-boxW / 2, -boxH / 2, boxW, boxH, 3);
       else ctx.rect(-boxW / 2, -boxH / 2, boxW, boxH);
       ctx.stroke();
 
@@ -373,8 +382,8 @@
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < glyphs.length; i++) {
         const g = glyphs[i];
-        g.phase += 0.012;
-        g.x += g.vx + Math.sin(g.phase) * 0.12;
+        g.phase += 0.014;
+        g.x += g.vx + Math.sin(g.phase) * 0.14;
         g.y += g.vy;
         g.angle += g.vAngle;
         if (g.y < -20) { glyphs[i] = createGlyph(false); continue; }
@@ -416,8 +425,7 @@
   }
 
   /* ===========================
-     PAGE-WIDE WANDERING GLOBE
-     Roams the viewport behind the content (see .page-globe in style.css)
+     PAGE-WIDE RANDOM WANDERING GLOBE
   =========================== */
   function initRandomGlobe() {
     const globe = document.getElementById('pageBgGlobe');
@@ -425,17 +433,17 @@
 
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      globe.style.transform = 'translate3d(calc(70vw - 50%), calc(30vh - 50%), 0)';
+      globe.style.transform = 'translate3d(calc(50vw - 50%), calc(50vh - 50%), 0)';
       return;
     }
 
     let vw = window.innerWidth;
     let vh = window.innerHeight;
-    let x = vw * 0.55 + (Math.random() - 0.5) * vw * 0.2;
-    let y = vh * 0.3 + (Math.random() - 0.5) * vh * 0.2;
+    let x = vw * 0.35 + (Math.random() - 0.5) * vw * 0.25;
+    let y = vh * 0.4 + (Math.random() - 0.5) * vh * 0.25;
     let wanderAngle = Math.random() * Math.PI * 2;
-    let vx = Math.cos(wanderAngle) * 0.45;
-    let vy = Math.sin(wanderAngle) * 0.45;
+    let vx = Math.cos(wanderAngle) * 0.55;
+    let vy = Math.sin(wanderAngle) * 0.55;
     let rot = Math.random() * 360;
     let rafId = null;
 
@@ -443,8 +451,8 @@
       const size = globe.offsetWidth || 340;
 
       // organic steering so it never follows a fixed orbit
-      wanderAngle += (Math.random() - 0.5) * 0.08;
-      const speed = 0.5;
+      wanderAngle += (Math.random() - 0.5) * 0.09;
+      const speed = 0.65;
       vx += (Math.cos(wanderAngle) * speed - vx) * 0.025;
       vy += (Math.sin(wanderAngle) * speed - vy) * 0.025;
 
@@ -457,7 +465,7 @@
 
       x += vx;
       y += vy;
-      rot = (rot + 0.05) % 360;
+      rot = (rot + 0.055) % 360;
 
       globe.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
       rafId = window.requestAnimationFrame(step);
@@ -477,6 +485,38 @@
       vh = window.innerHeight;
     }, { passive: true });
     rafId = window.requestAnimationFrame(step);
+  }
+
+  /* ===========================
+     SUBTLE GREEN CURSOR GLOW
+  =========================== */
+  function initCursorGlow() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const root = document.documentElement;
+    let rafPending = false;
+    let clientX = 0;
+    let clientY = 0;
+
+    function updateGlow() {
+      rafPending = false;
+      root.style.setProperty('--cursor-x', `${clientX}px`);
+      root.style.setProperty('--cursor-y', `${clientY}px`);
+      root.style.setProperty('--cursor-opacity', '1');
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      clientX = e.clientX;
+      clientY = e.clientY;
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updateGlow);
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      root.style.setProperty('--cursor-opacity', '0');
+    }, { passive: true });
   }
 
   /* ===========================
@@ -588,6 +628,7 @@
     initScrollAnimations();
     initHeroParticles();
     initRandomGlobe();
+    initCursorGlow();
     initContactForm();
   }
 

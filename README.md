@@ -6,7 +6,7 @@ Personal portfolio of **Sk. Roushan Khalid** — AI & Software Engineer at **KPC
 
 ## Highlights
 
-- **Zero-Framework Static Build:** Semantic HTML5, custom CSS3 design system (paper `#F5F8F2`, vivid forest `#0C5A40` / `#0B3B2C`, mint and a lime accent; Bricolage Grotesque, Instrument Serif italic, Geist and Geist Mono), and vanilla JavaScript.
+- **Zero-Framework Static Build:** Semantic HTML5, custom CSS3 design system (`Warm White #F7F8F5` + `Forest Green #243C35`), and vanilla JavaScript.
 - **Responsive Design:** Tuned across desktop, tablet, and mobile viewports (`1180px`, `1024px`, `960px`, `768px`, `640px`, `430px`).
 - **Search & Social SEO:** Includes `ProfilePage`, `Person`, and `WebSite` JSON-LD structured data, Open Graph & Twitter Cards, `canonical`, `robots.txt`, and `sitemap.xml`.
 - **Local Dev Server:** Includes `server.js` (Node.js) and `serve.bat` for local testing.
