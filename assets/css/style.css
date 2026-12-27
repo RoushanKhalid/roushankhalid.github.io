@@ -735,6 +735,7 @@ ul {
   color: var(--charcoal);
   font-weight: 450;
   max-width: 56ch;
+  text-wrap: balance; /* even line lengths, no short last line */
 }
 
 .hero-actions {
