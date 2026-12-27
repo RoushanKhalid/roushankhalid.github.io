@@ -70,10 +70,8 @@ function dotMaterial(color, size, alpha) {
   });
 }
 
-function build(stage) {
-  const host = document.createElement('div');
-  host.className = 'hero-globe';
-  host.setAttribute('aria-hidden', 'true');
+function build(host) {
+  const root = document.documentElement;
   const renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
   host.appendChild(renderer.domElement);
 
@@ -168,23 +166,26 @@ function build(stage) {
     if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
   document.addEventListener('visibilitychange', update);
-  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }).observe(stage);
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }).observe(host);
 
-  stage.prepend(host);
+  root.classList.add('has-globe');
   resize();
   new ResizeObserver(resize).observe(host);
 
   // If the browser drops the WebGL context, go back to the original artwork
-  const root = document.documentElement;
   renderer.domElement.addEventListener('webglcontextlost', () => {
     root.classList.remove('has-globe');
     window.dispatchEvent(new Event('heroglobe'));
   });
-  root.classList.add('has-globe');
+  // Draw once, then fade in
+  frame(performance.now());
+  cancelAnimationFrame(raf);
+  raf = 0;
+  host.classList.add('is-ready');
   window.dispatchEvent(new Event('heroglobe'));
 }
 
-const stage = document.querySelector('.hero-stage');
-if (stage) {
-  try { build(stage); } catch (_) { /* no WebGL: the original rings and globe stay */ }
+const host = document.getElementById('heroGlobe');
+if (host) {
+  try { build(host); } catch (_) { /* no WebGL: the original rings and globe stay */ }
 }

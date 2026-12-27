@@ -887,7 +887,8 @@ ul {
   will-change: transform;
 }
 
-/* 3D globe: replaces the rings and the drifting image once it is running */
+/* 3D globe: replaces the rings and the drifting image. "has-globe" is set in the
+   page head before first paint and removed again if the globe cannot run */
 .hero-globe {
   position: absolute;
   left: 50%;
@@ -924,12 +925,12 @@ ul {
 
 .has-globe .hero-globe {
   display: block;
-  animation: hero-globe-in 1.2s ease both;
+  opacity: 0;
+  transition: opacity 0.9s ease;
 }
 
-@keyframes hero-globe-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.has-globe .hero-globe.is-ready {
+  opacity: 1;
 }
 
 .has-globe .hero-stage-name,

@@ -505,22 +505,27 @@
   }
 
   /* ===========================
-     HERO 3D GLOBE (Three.js, loaded after the page is ready)
-     Skipped for reduced motion and data saver: the original artwork stays
+     HERO 3D GLOBE (Three.js)
+     "has-globe" is set in the page head unless reduced motion or data saver
+     is on. If the globe cannot start, the original artwork comes back.
   =========================== */
   function initHeroGlobe() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (navigator.connection && navigator.connection.saveData) return;
+    const root = document.documentElement;
+    const host = document.getElementById('heroGlobe');
+    if (!host || !root.classList.contains('has-globe')) return;
 
-    const load = () => {
-      const script = document.createElement('script');
-      script.src = 'assets/js/globe.js?v=4';
-      script.async = true;
-      document.head.appendChild(script);
+    const restoreArtwork = () => {
+      if (host.classList.contains('is-ready')) return;
+      root.classList.remove('has-globe');
+      window.dispatchEvent(new Event('heroglobe'));
     };
-    const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 300));
-    if (document.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
+    const script = document.createElement('script');
+    script.src = 'assets/js/globe.js?v=5';
+    script.async = true;
+    script.onload = restoreArtwork; // no effect once the globe has started
+    script.onerror = restoreArtwork;
+    document.head.appendChild(script);
+    setTimeout(restoreArtwork, 8000);
   }
 
   /* ===========================

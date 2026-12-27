@@ -128,8 +128,15 @@
     href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
+  <!-- Decide before first paint whether the 3D globe will run, so the static artwork never flashes -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+      document.documentElement.classList.add('has-globe');
+    }
+  </script>
+
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=114" />
+  <link rel="stylesheet" href="assets/css/style.css?v=115" />
 </head>
 
 <body>
@@ -241,6 +248,7 @@
 
           <!-- Right Column: Integrated Hero Profile Stage (Zero Void) -->
           <div class="hero-stage">
+            <div class="hero-globe" id="heroGlobe" aria-hidden="true"></div>
             <div class="hero-orbit-system" aria-hidden="true">
               <span class="hero-orbit-dot hero-orbit-dot--1"></span>
               <span class="hero-orbit-dot hero-orbit-dot--2"></span>
@@ -1061,7 +1069,7 @@
   </button>
 
   <!-- SCRIPTS -->
-  <script src="assets/js/script.js?v=24"></script>
+  <script src="assets/js/script.js?v=25"></script>
 </body>
 
 </html>
