@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --body-size: 9.2pt;
+      --body-leading: 1.3;
+    }
+
     @page {
       size: A4;
       margin: 11mm 15mm;
@@ -21,8 +26,8 @@
 
     body {
       font-family: "Source Serif 4", Cambria, Georgia, "Times New Roman", serif;
-      font-size: 9.05pt;
-      line-height: 1.28;
+      font-size: var(--body-size);
+      line-height: var(--body-leading);
       color: #111111;
       background: #e9ecef;
       -webkit-font-smoothing: antialiased;
@@ -58,6 +63,36 @@
 
     .toolbar button:hover {
       background: #143726;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-size-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    .toolbar-size-group button {
+      background: #ffffff;
+      color: #222222;
+      border: 1px solid #d0d7de;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .toolbar-size-group button:hover {
+      background: #e9ecef;
     }
 
     .page {
@@ -104,7 +139,7 @@
       display: inline-block;
       width: 9.5px;
       height: 9.5px;
-      margin-left: 3px;
+      margin: 0 2px 0 3px;
       vertical-align: -0.5px;
       background-color: #333333;
       -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.6 13.4a1 1 0 001.4 1.4l5.3-5.3a3 3 0 10-4.2-4.2l-2.1 2.1a1 1 0 101.4 1.4l2.1-2.1a1 1 0 111.4 1.4l-5.3 5.3zm2.8-2.8a1 1 0 00-1.4-1.4l-5.3 5.3a3 3 0 104.2 4.2l2.1-2.1a1 1 0 10-1.4-1.4l-2.1 2.1a1 1 0 11-1.4-1.4l5.3-5.3z'/%3E%3C/svg%3E") no-repeat center / contain;
@@ -369,7 +404,15 @@
 <body>
   <div class="toolbar">
     <span>Print-ready 2-page resume (A4). Use <strong>Save as PDF</strong> with margins set to <em>Default</em> and headers/footers unchecked.</span>
-    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    <div class="toolbar-controls">
+      <div class="toolbar-size-group" aria-label="Font size controls">
+        <span>Font:</span>
+        <button type="button" onclick="adjustFontSize(-0.2)" title="Decrease font size">A-</button>
+        <span id="fontSizeReadout">9.2pt</span>
+        <button type="button" onclick="adjustFontSize(0.2)" title="Increase font size">A+</button>
+      </div>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
   </div>
 
   <!-- PAGE 1 -->
@@ -531,7 +574,7 @@
           <strong>Coursework &amp; Activities:</strong> Software Design, Algorithms, Databases, Machine Learning; Data Science Club, Office Secretary (Software Engineering Club), Executive Member (BASIS Students' Forum).
         </p>
         <p class="edu-detail">
-          <strong>Competitive Programming:</strong> Solved 350+ algorithmic problems across <a href="https://judge.beecrowd.com/en/profile/660154" target="_blank" rel="noopener noreferrer" class="ext-link">Beecrowd</a>, <a href="https://codeforces.com/profile/Khalid_17" target="_blank" rel="noopener noreferrer" class="ext-link">Codeforces</a>, and <a href="https://www.codechef.com/users/roushan_khalid" target="_blank" rel="noopener noreferrer" class="ext-link">CodeChef</a>.
+          <strong>Competitive Programming:</strong> 350+ problems solved across <a href="https://judge.beecrowd.com/en/profile/660154" target="_blank" rel="noopener noreferrer" class="ext-link">Beecrowd</a>, <a href="https://codeforces.com/profile/Khalid_17" target="_blank" rel="noopener noreferrer" class="ext-link">Codeforces</a>, and <a href="https://www.codechef.com/users/roushan_khalid" target="_blank" rel="noopener noreferrer" class="ext-link">CodeChef</a>.
         </p>
       </div>
 
@@ -610,9 +653,9 @@
     <section class="section">
       <h2 class="section-title">Global Certifications</h2>
       <ul class="compact-list">
-        <li><strong>Supervised Machine Learning — DeepLearning.AI</strong> (Regression, classification, gradient descent, neural networks)</li>
+        <li><strong>Supervised Machine Learning — DeepLearning.AI</strong> (Regression, classification, neural networks)</li>
         <li><strong>Machine Learning Foundations — AWS Academy</strong> (Feature engineering, data preprocessing, AWS ML)</li>
-        <li><strong>Hands-On Introduction to Containers with Docker — Udemy</strong> (Dockerfiles, images, networking, volumes, Docker Compose)</li>
+        <li><strong>Hands-On Introduction to Containers with Docker — Udemy</strong> (Dockerfiles, images, volumes, Docker Compose)</li>
       </ul>
     </section>
 
@@ -626,5 +669,13 @@
       </div>
     </section>
   </div>
+  <script>
+    let bodySize = 9.2;
+    function adjustFontSize(delta) {
+      bodySize = Math.min(11, Math.max(8, Math.round((bodySize + delta) * 10) / 10));
+      document.documentElement.style.setProperty('--body-size', bodySize + 'pt');
+      document.getElementById('fontSizeReadout').textContent = bodySize.toFixed(1) + 'pt';
+    }
+  </script>
 </body>
 </html>
