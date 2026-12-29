@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sk. Roushan Khalid — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4;
+      margin: 7.5mm 10.5mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Source Serif 4", Cambria, Georgia, "Times New Roman", serif;
+      font-size: 8.55pt;
+      line-height: 1.25;
+      color: #111111;
+      background: #e9ecef;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 12px auto 0;
+      padding: 9px 14px;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+      color: #333;
+    }
+
+    .toolbar button {
+      background: #1a4731;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover {
+      background: #143726;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 10px auto 20px;
+      padding: 7.5mm 10.5mm;
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    a {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .ext-link::after {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-left: 3px;
+      vertical-align: -0.5px;
+      background-color: #333333;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.6 13.4a1 1 0 001.4 1.4l5.3-5.3a3 3 0 10-4.2-4.2l-2.1 2.1a1 1 0 101.4 1.4l2.1-2.1a1 1 0 111.4 1.4l-5.3 5.3zm2.8-2.8a1 1 0 00-1.4-1.4l-5.3 5.3a3 3 0 104.2 4.2l2.1-2.1a1 1 0 10-1.4-1.4l-2.1 2.1a1 1 0 11-1.4-1.4l5.3-5.3z'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.6 13.4a1 1 0 001.4 1.4l5.3-5.3a3 3 0 10-4.2-4.2l-2.1 2.1a1 1 0 101.4 1.4l2.1-2.1a1 1 0 111.4 1.4l-5.3 5.3zm2.8-2.8a1 1 0 00-1.4-1.4l-5.3 5.3a3 3 0 104.2 4.2l2.1-2.1a1 1 0 10-1.4-1.4l-2.1 2.1a1 1 0 11-1.4-1.4l5.3-5.3z'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 5px;
+    }
+
+    .header-left {
+      flex: 1;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .name {
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+    }
+
+    .headline {
+      font-size: 10pt;
+      font-weight: 400;
+      color: #111111;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 16px;
+      font-size: 8.2pt;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-item svg {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      fill: #111111;
+    }
+
+    .photo-wrap {
+      width: 64px;
+      height: 74px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #d9d9d9;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 0;
+    }
+
+    .section-title {
+      font-size: 8.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 1.5px;
+      margin-bottom: 3.5px;
+    }
+
+    .summary-text {
+      text-align: left;
+    }
+
+    /* Experience */
+    .entry {
+      margin-bottom: 4px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+    }
+
+    .entry-meta {
+      font-size: 8.1pt;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      margin-top: 1px;
+    }
+
+    .label-bold {
+      font-weight: 700;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin-top: 1px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 10px;
+      margin-bottom: 1px;
+    }
+
+    .bullet-list li::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+    }
+
+    /* Technical Expertise */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.05fr 1.1fr;
+      gap: 4.5px 14px;
+    }
+
+    .skill-cat-title {
+      font-weight: 700;
+      margin-bottom: 1px;
+    }
+
+    .skill-cat-body {
+      line-height: 1.24;
+    }
+
+    /* Projects */
+    .project-item {
+      margin-bottom: 3px;
+    }
+
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-head {
+      font-weight: 700;
+    }
+
+    .project-stack {
+      font-weight: 400;
+    }
+
+    .project-desc {
+      padding-left: 10px;
+      text-align: left;
+    }
+
+    /* Education */
+    .edu-detail {
+      padding-left: 10px;
+      margin-top: 1.5px;
+    }
+
+    /* Compact Lists (Research, Events, Certs) */
+    .compact-list {
+      list-style: none;
+    }
+
+    .compact-list li {
+      position: relative;
+      padding-left: 10px;
+      margin-bottom: 1.5px;
+      text-align: left;
+    }
+
+    .compact-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-list li::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .page {
+        width: auto;
+        height: 281mm;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Print-ready 1-page resume (A4). Use <strong>Save as PDF</strong> with margins set to <em>Default</em>.</span>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <header class="header">
+      <div class="header-left">
+        <div class="name-row">
+          <h1 class="name">Sk. Roushan Khalid</h1>
+          <span class="headline">AI/ML Engineer | AI-First Software Engineer</span>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2V4zm10 8.5L4.5 6h15L12 12.5zm0 2.3L4 8v10h16V8l-8 6.8z"/></svg>
+            <a href="mailto:skroushankhalid.17@gmail.com">skroushankhalid.17@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.12.37 2.33.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.27.2 2.48.57 3.6a1 1 0 01-.24 1L6.6 10.8z"/></svg>
+            <a href="tel:+8801760535087">+8801760535087</a>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>
+            <span>Dhaka, Bangladesh</span>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zm-9.5 14v-6.5H7V17h2.5zM8.25 9.3a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM17 17v-3.6c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1v-.9H10.3V17h2.5v-3.3c0-.9.2-1.7 1.2-1.7s1.1.9 1.1 1.7V17H17z"/></svg>
+            <a href="https://linkedin.com/in/sk-roushan-khalid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+            <a href="https://github.com/RoushanKhalid" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-3.1a15.3 15.3 0 00-1.4-3.6A8.03 8.03 0 0118.9 8zM12 4.07c.83 1.2 1.48 2.53 1.91 3.93h-3.82c.43-1.4 1.08-2.73 1.91-3.93zM4.26 14A8.2 8.2 0 014 12c0-.69.09-1.36.26-2h3.43a16.5 16.5 0 000 4H4.26zm.84 2h3.1a15.3 15.3 0 001.4 3.6A8.03 8.03 0 015.1 16zm3.1-8H5.1a8.03 8.03 0 014.5-3.6A15.3 15.3 0 008.2 8zM12 19.93c-.83-1.2-1.48-2.53-1.91-3.93h3.82c-.43 1.4-1.08 2.73-1.91 3.93zM14.34 14H9.66a14.4 14.4 0 010-4h4.68a14.4 14.4 0 010 4zm.06 5.6a15.3 15.3 0 001.4-3.6h3.1a8.03 8.03 0 01-4.5 3.6zM16.31 14a16.5 16.5 0 000-4h3.43c.17.64.26 1.31.26 2s-.09 1.36-.26 2h-3.43z"/></svg>
+            <a href="https://roushankhalid.github.io/" target="_blank" rel="noopener noreferrer">roushankhalid.github.io</a>
+          </div>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <img src="assets/images/pro.jpg" alt="Sk. Roushan Khalid" />
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary-text">
+        AI/ML Engineer bridging research and production through applied GenAI (LLMs, RAG, Multi-Agent), NLP, Vision, and Python backend services. Focused on building clean, reliable architectures that turn models into practical production systems.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Experience &amp; Impact</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title"><a href="https://www.kamal-paterson.com/" target="_blank" rel="noopener noreferrer" class="ext-link">AI Engineer, R&amp;D, Kamal-Paterson Ltd | KPCloud</a></div>
+          <div class="entry-meta">12/2025 – Present &nbsp;|&nbsp; Dhaka, Bangladesh</div>
+        </div>
+        <div class="entry-sub"><span class="label-bold">Projects:</span> Krishok AI, TeaPest, PocketChef AI</div>
+        <ul class="bullet-list">
+          <li>Developed FastAPI backend services, PostgreSQL schemas, Redis task queues, and full-stack features across web and mobile apps.</li>
+          <li>Conducted R&amp;D on RAG pipelines, computer vision diagnostics, and LLM features, integrating weather, geospatial (GIS), and third-party APIs.</li>
+          <li>Built offline-first mobile sync, interactive dashboards, and data visualization modules.</li>
+          <li>Contributed to feature design, performance optimization, testing, and system reliability improvements.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Co-Founder (Strategy), UniRide | BitStream</div>
+          <div class="entry-meta">09/2026 – Present &nbsp;|&nbsp; Dhaka, Bangladesh</div>
+        </div>
+        <ul class="bullet-list">
+          <li>Lead go-to-market (GTM) strategy, Ideal Customer Profile (ICP) definition, market validation, and early user acquisition.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title"><a href="https://dslab.daffodilvarsity.edu.bd/" target="_blank" rel="noopener noreferrer" class="ext-link">Research Assistant (RA), Data Science Lab, Daffodil International University</a></div>
+          <div class="entry-meta">04/2025 – 12/2025 &nbsp;|&nbsp; Dhaka, Bangladesh</div>
+        </div>
+        <ul class="bullet-list">
+          <li>Collaborated with <span class="label-bold">University of Porto</span> researchers on multilingual multimodal AI/ML research, evaluating models across Bangla and Portuguese datasets.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Technical Expertise</h2>
+      <div class="skills-grid">
+        <div>
+          <div class="skill-cat-title">Programming Languages</div>
+          <div class="skill-cat-body">
+            <strong>Python</strong> (AI/ML, Backend)<br />
+            <strong>C/C++</strong> (Problem Solving)
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat-title">AI/ML Tools</div>
+          <div class="skill-cat-body">
+            Scikit-learn, PyTorch, TensorFlow, Transformers, LangChain, LangGraph, CrewAI, HuggingFace
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat-title">Backend &amp; Server-Side</div>
+          <div class="skill-cat-body">
+            FastAPI, Flask, PostgreSQL, MySQL, Vector DB, Redis, Celery, Docker, MLflow, Git/GitHub, REST APIs, Auth
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat-title">Data Analysis Tools</div>
+          <div class="skill-cat-body">
+            NumPy, Pandas, Matplotlib, Seaborn, SciPy, Plotly, Statsmodels
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat-title">Areas of Expertise</div>
+          <div class="skill-cat-body">
+            GenAI (LLM/VLM, RAG, Agents), NLP, Computer Vision, XAI
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat-title">Cross-Functional</div>
+          <div class="skill-cat-body">
+            Technical Advisory, GTM &amp; Growth Strategy, Business Development
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Applied AI Projects</h2>
+
+      <div class="project-item">
+        <div class="project-head">CampaignFlow <span class="project-stack">(FastAPI, React, PostgreSQL, Celery, Redis, Groq API, Docker)</span></div>
+        <p class="project-desc">
+          AI marketing automation platform for customer segmentation, churn prediction, personalized offers, and multi-channel dispatch with an AI Win-Back Engine, Celery queues, and usage metering.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head"><a href="https://github.com/RoushanKhalid/ResumeRAG" target="_blank" rel="noopener noreferrer" class="ext-link">ResumeRAG</a> <span class="project-stack">(Retrieval-Augmented Generation, FAISS, Groq API, FastAPI)</span></div>
+        <p class="project-desc">
+          Bilingual RAG resume analyzer enabling recruiters and candidates to extract skills, experience, education, and certifications with source-backed, zero-hallucination citations.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head"><a href="https://code4campus.vercel.app/" target="_blank" rel="noopener noreferrer" class="ext-link">Code4Campus</a> <span class="project-stack">(Python, PaddleOCR, Groq API, GenAI Agents, REST API)</span></div>
+        <p class="project-desc">
+          AI-powered university admissions platform with LLM advisors, department matching, and a PaddleOCR/Groq document pipeline automating transcript extraction and eligibility checks in &lt;15s.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head"><a href="https://github.com/RoushanKhalid/SRS-Studio" target="_blank" rel="noopener noreferrer" class="ext-link">SRS Studio</a> <span class="project-stack">(Multi-Agent Systems, FastAPI, PostgreSQL, Mermaid, Docker)</span></div>
+        <p class="project-desc">
+          Multi-agent AI pipeline (planner, architect, developer, QA) converting raw requirements into implementation-ready SRS with automated ERD generation, run tracking, and Markdown exports.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-head"><a href="https://github.com/RoushanKhalid/Gesture-Controller-for-Hill-Climb-Racing-Lite" target="_blank" rel="noopener noreferrer" class="ext-link">Gesture Controller for Hill Climb Racing</a> <span class="project-stack">(Python, OpenCV, MediaPipe, PyAutoGUI)</span></div>
+        <p class="project-desc">
+          Real-time touchless gaming system using hand tracking and gesture-to-key mapping for responsive in-game control.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="entry-header">
+        <div><strong>B.Sc. in Software Engineering (Major: Data Science)</strong> — CGPA: <strong>3.64 / 4.00</strong></div>
+        <div class="entry-meta">01/2022 – 07/2026 &nbsp;|&nbsp; Dhaka, Bangladesh</div>
+      </div>
+      <div>Daffodil International University</div>
+      <p class="edu-detail">
+        <strong>Coursework &amp; Activities:</strong> Software Design, Algorithms, Databases, Machine Learning; Data Science Club, Office Secretary (SE Club), Executive Member (BASIS Students' Forum).
+      </p>
+      <p class="edu-detail">
+        <strong>Competitive Programming:</strong> Solved 350+ algorithmic problems across <a href="https://judge.beecrowd.com/en/profile/660154" target="_blank" rel="noopener noreferrer" class="ext-link">Beecrowd</a>, <a href="https://codeforces.com/profile/Khalid_17" target="_blank" rel="noopener noreferrer" class="ext-link">Codeforces</a>, and <a href="https://www.codechef.com/users/roushan_khalid" target="_blank" rel="noopener noreferrer" class="ext-link">CodeChef</a>.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Research &amp; Publications</h2>
+      <ul class="compact-list">
+        <li>
+          <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875405" target="_blank" rel="noopener noreferrer" class="ext-link"><strong>An Interpretable ML Framework for Predicting Structural Heart Disease from ECG Using LLM-Powered Insights</strong></a> — Validated an ML/LLM framework achieving ~0.987 ROC-AUC with explainable, clinically actionable recommendations.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Hackathon &amp; Competitive Events</h2>
+      <ul class="compact-list">
+        <li><strong>Runner-Up, AI Project Competition 2026 (DIU)</strong> — 2nd of 145+ teams in Student Service category with Code4Campus.</li>
+        <li><strong>Finalist, International AI Builders Congress 2026</strong> — Final 450 of 1,111 teams with OBELytics (OBE curriculum alignment AI).</li>
+        <li><strong>Top 50, NASA Space Apps Challenge 2024 (Bangladesh)</strong> — Top 50 of 500+ teams with ExoQuest (exoplanet discovery platform).</li>
+        <li><strong>Finalist, Gigalogy Technopreneurship (Batch 2)</strong> — Completed startup incubation with a student tech product.</li>
+        <li><strong>Finalist, Take-Off Programming Contest Fall 2022 (DIU)</strong> — Top 400 finalists out of 2,600+ participants.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Global Certifications</h2>
+      <ul class="compact-list">
+        <li><strong>Supervised Machine Learning: Regression &amp; Classification — DeepLearning.AI</strong> (Gradient descent, neural networks)</li>
+        <li><strong>Machine Learning Foundations — AWS Academy</strong> (Feature engineering, data preprocessing, AWS ML services)</li>
+        <li><strong>Hands-On Introduction to Containers with Docker — Udemy</strong> (Dockerfiles, images, networking, volumes, Docker Compose)</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

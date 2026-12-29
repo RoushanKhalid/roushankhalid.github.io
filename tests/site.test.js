@@ -20,7 +20,7 @@ function localRefs(html) {
   return refs;
 }
 
-for (const page of ['index.html', 'admin/index.html', 'admin.html']) {
+for (const page of ['index.html', 'resume.html', 'admin/index.html', 'admin.html']) {
   test(`${page}: every local asset reference exists`, () => {
     const dir = path.dirname(path.join(ROOT, page));
     const missing = localRefs(read(page)).filter(ref => {
