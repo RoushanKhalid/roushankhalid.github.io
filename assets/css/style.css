@@ -3251,13 +3251,13 @@ select.form-control {
 .expertise-desc,
 .deliverable-text,
 .impact-col-body p,
-.snapshot-val,
 .footer-inner > :last-child {
   text-wrap: balance;
 }
 
 .about-narrative-body p,
-.about-mini-text {
+.about-mini-text,
+.snapshot-val {
   text-wrap: pretty;
 }
 
