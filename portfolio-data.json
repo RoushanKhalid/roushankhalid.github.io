@@ -114,8 +114,8 @@
       "num": "01",
       "title": "Software & Backend Systems",
       "tagline": "APIs, Databases & Reliability",
-      "description": "Building fast backend services, clean REST APIs, background job queues, and offline-first mobile sync.",
-      "tags": ["Python & FastAPI", "PostgreSQL & Redis", "Docker", "Offline-First Sync"]
+      "description": "Building fast backend services, clean REST APIs, background job queues, and full-stack web applications.",
+      "tags": ["Python & FastAPI", "PostgreSQL & Redis", "Docker", "Full-Stack Web Apps"]
     },
     {
       "num": "02",

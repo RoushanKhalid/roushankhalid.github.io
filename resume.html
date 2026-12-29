@@ -10,7 +10,7 @@
   <style>
     @page {
       size: A4;
-      margin: 7.5mm 10.5mm;
+      margin: 13mm 16mm;
     }
 
     * {
@@ -21,8 +21,8 @@
 
     body {
       font-family: "Source Serif 4", Cambria, Georgia, "Times New Roman", serif;
-      font-size: 8.55pt;
-      line-height: 1.25;
+      font-size: 9.4pt;
+      line-height: 1.34;
       color: #111111;
       background: #e9ecef;
       -webkit-font-smoothing: antialiased;
@@ -62,14 +62,16 @@
 
     .page {
       width: 210mm;
-      height: 297mm;
-      margin: 10px auto 20px;
-      padding: 7.5mm 10.5mm;
+      min-height: 297mm;
+      margin: 12px auto 18px;
+      padding: 13mm 16mm;
       background: #ffffff;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
     }
 
     a {
@@ -84,8 +86,8 @@
     .ext-link::after {
       content: "";
       display: inline-block;
-      width: 9px;
-      height: 9px;
+      width: 9.5px;
+      height: 9.5px;
       margin-left: 3px;
       vertical-align: -0.5px;
       background-color: #333333;
@@ -99,7 +101,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      margin-bottom: 5px;
     }
 
     .header-left {
@@ -110,19 +111,19 @@
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
+      gap: 9px;
+      margin-bottom: 5px;
     }
 
     .name {
-      font-size: 18pt;
+      font-size: 19pt;
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.05;
     }
 
     .headline {
-      font-size: 10pt;
+      font-size: 10.6pt;
       font-weight: 400;
       color: #111111;
     }
@@ -130,8 +131,8 @@
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2px 16px;
-      font-size: 8.2pt;
+      gap: 2.5px 16px;
+      font-size: 8.8pt;
     }
 
     .contact-item {
@@ -141,15 +142,15 @@
     }
 
     .contact-item svg {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       flex-shrink: 0;
       fill: #111111;
     }
 
     .photo-wrap {
-      width: 64px;
-      height: 74px;
+      width: 70px;
+      height: 80px;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
@@ -165,17 +166,21 @@
 
     /* Sections */
     .section {
+      margin-top: 11px;
+    }
+
+    .page-break > .section:first-child {
       margin-top: 0;
     }
 
     .section-title {
-      font-size: 8.8pt;
+      font-size: 9.4pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.025em;
       border-bottom: 1px solid #111111;
       padding-bottom: 1.5px;
-      margin-bottom: 3.5px;
+      margin-bottom: 5.5px;
     }
 
     .summary-text {
@@ -184,7 +189,7 @@
 
     /* Experience */
     .entry {
-      margin-bottom: 4px;
+      margin-bottom: 7px;
     }
 
     .entry:last-child {
@@ -203,7 +208,7 @@
     }
 
     .entry-meta {
-      font-size: 8.1pt;
+      font-size: 8.7pt;
       white-space: nowrap;
     }
 
@@ -217,13 +222,13 @@
 
     .bullet-list {
       list-style: none;
-      margin-top: 1px;
+      margin-top: 1.5px;
     }
 
     .bullet-list li {
       position: relative;
       padding-left: 10px;
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
 
     .bullet-list li::before {
@@ -236,7 +241,7 @@
     .skills-grid {
       display: grid;
       grid-template-columns: 0.85fr 1.05fr 1.1fr;
-      gap: 4.5px 14px;
+      gap: 8px 14px;
     }
 
     .skill-cat-title {
@@ -245,12 +250,12 @@
     }
 
     .skill-cat-body {
-      line-height: 1.24;
+      line-height: 1.28;
     }
 
     /* Projects */
     .project-item {
-      margin-bottom: 3px;
+      margin-bottom: 6px;
     }
 
     .project-item:last-child {
@@ -273,10 +278,10 @@
     /* Education */
     .edu-detail {
       padding-left: 10px;
-      margin-top: 1.5px;
+      margin-top: 2px;
     }
 
-    /* Compact Lists (Research, Events, Certs) */
+    /* Compact Lists */
     .compact-list {
       list-style: none;
     }
@@ -284,7 +289,7 @@
     .compact-list li {
       position: relative;
       padding-left: 10px;
-      margin-bottom: 1.5px;
+      margin-bottom: 3.5px;
       text-align: left;
     }
 
@@ -298,6 +303,33 @@
       left: 0;
     }
 
+    /* Personal Info Grid */
+    .personal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 22px;
+    }
+
+    .personal-row {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 8px;
+    }
+
+    .personal-row--full {
+      grid-column: 1 / -1;
+    }
+
+    .personal-label {
+      font-weight: 700;
+    }
+
+    /* Reference */
+    .ref-card {
+      padding-left: 10px;
+      line-height: 1.38;
+    }
+
     @media print {
       body {
         background: #ffffff;
@@ -309,7 +341,7 @@
 
       .page {
         width: auto;
-        height: 281mm;
+        min-height: auto;
         margin: 0;
         padding: 0;
         box-shadow: none;
@@ -319,10 +351,11 @@
 </head>
 <body>
   <div class="toolbar">
-    <span>Print-ready 1-page resume (A4). Use <strong>Save as PDF</strong> with margins set to <em>Default</em>.</span>
+    <span>Print-ready 2-page resume (A4). Use <strong>Save as PDF</strong> with margins set to <em>Default</em> and headers/footers unchecked.</span>
     <button type="button" onclick="window.print()">Print / Save as PDF</button>
   </div>
 
+  <!-- PAGE 1 -->
   <div class="page">
     <header class="header">
       <div class="header-left">
@@ -370,6 +403,24 @@
     </section>
 
     <section class="section">
+      <h2 class="section-title">Personal Information</h2>
+      <div class="personal-grid">
+        <div class="personal-row"><span class="personal-label">Father's Name</span><span>Sk. Roushan Azad</span></div>
+        <div class="personal-row"><span class="personal-label">Nationality</span><span>Bangladeshi</span></div>
+        <div class="personal-row"><span class="personal-label">Mother's Name</span><span>Sharmin Mahmud Mita</span></div>
+        <div class="personal-row"><span class="personal-label">National ID (NID)</span><span>1510562661</span></div>
+        <div class="personal-row"><span class="personal-label">Date of Birth</span><span>23 July 2002</span></div>
+        <div class="personal-row"><span class="personal-label">Blood Group</span><span>A+</span></div>
+        <div class="personal-row"><span class="personal-label">Place of Birth</span><span>Khulna, Bangladesh</span></div>
+        <div class="personal-row"><span class="personal-label">Marital Status</span><span>Unmarried</span></div>
+        <div class="personal-row"><span class="personal-label">Gender</span><span>Male</span></div>
+        <div class="personal-row"><span class="personal-label">Religion</span><span>Islam</span></div>
+        <div class="personal-row personal-row--full"><span class="personal-label">Present Address</span><span>Mohakhali Wireless Gate, Dhaka, Bangladesh</span></div>
+        <div class="personal-row personal-row--full"><span class="personal-label">Permanent Address</span><span>Rezar Dokan Morh, College Road, Senhati, Digholia, Khulna - 9222, Bangladesh</span></div>
+      </div>
+    </section>
+
+    <section class="section">
       <h2 class="section-title">Experience &amp; Impact</h2>
 
       <div class="entry">
@@ -398,7 +449,7 @@
 
       <div class="entry">
         <div class="entry-header">
-          <div class="entry-title"><a href="https://dslab.daffodilvarsity.edu.bd/" target="_blank" rel="noopener noreferrer" class="ext-link">Research Assistant (RA), Data Science Lab, Daffodil International University</a></div>
+          <div class="entry-title"><a href="https://dslab.daffodilvarsity.edu.bd/" target="_blank" rel="noopener noreferrer" class="ext-link">Research Assistant (RA), Data Science Lab, Daffodil Int'l University</a></div>
           <div class="entry-meta">04/2025 – 12/2025 &nbsp;|&nbsp; Dhaka, Bangladesh</div>
         </div>
         <ul class="bullet-list">
@@ -432,7 +483,7 @@
         <div>
           <div class="skill-cat-title">Core Focus Areas</div>
           <div class="skill-cat-body">
-            Backend &amp; API Systems, Product Engineering, Offline-First Sync, Applied AI (RAG, Vision)
+            Backend &amp; API Systems, Full-Stack Web Apps, Product Engineering, Applied AI (RAG, Vision)
           </div>
         </div>
         <div>
@@ -450,6 +501,19 @@
       </div>
     </section>
 
+    <section class="section">
+      <h2 class="section-title">Reference</h2>
+      <div class="ref-card">
+        <div><strong>Toufiq Zafor</strong></div>
+        <div>First Assistant Vice President</div>
+        <div>Cards and ADC Technology, Technology Division, BRAC Bank PLC</div>
+        <div><strong>Phone:</strong> <a href="tel:01313045864">01313045864</a> &nbsp;|&nbsp; <strong>Email:</strong> <a href="mailto:toufiq.zafor@bracbank.com">toufiq.zafor@bracbank.com</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page page-break">
     <section class="section">
       <h2 class="section-title">Selected Projects</h2>
 
@@ -484,24 +548,36 @@
       <div class="project-item">
         <div class="project-head"><a href="https://github.com/RoushanKhalid/Gesture-Controller-for-Hill-Climb-Racing-Lite" target="_blank" rel="noopener noreferrer" class="ext-link">Gesture Controller for Hill Climb Racing</a> <span class="project-stack">(Python, OpenCV, MediaPipe, PyAutoGUI)</span></div>
         <p class="project-desc">
-          Real-time touchless gaming system using hand tracking and gesture-to-key mapping for responsive in-game control.
+          Touchless gaming system using real-time hand tracking and gesture-to-key mapping for in-game control.
         </p>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-title">Education</h2>
-      <div class="entry-header">
-        <div><strong>B.Sc. in Software Engineering (Major: Data Science)</strong> — CGPA: <strong>3.64 / 4.00</strong></div>
-        <div class="entry-meta">01/2022 – 07/2026 &nbsp;|&nbsp; Dhaka, Bangladesh</div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div><strong>B.Sc. in Software Engineering (Major: Data Science)</strong> — CGPA: <strong>3.64/4.00</strong></div>
+          <div class="entry-meta">01/2022 – 07/2026 &nbsp;|&nbsp; Dhaka, Bangladesh</div>
+        </div>
+        <div>Daffodil International University</div>
+        <p class="edu-detail">
+          <strong>Coursework &amp; Activities:</strong> Software Design, Algorithms, Databases, Machine Learning; Data Science Club, Office Secretary (Software Engineering Club), Executive Member (BASIS Students' Forum).
+        </p>
+        <p class="edu-detail">
+          <strong>Competitive Programming:</strong> Solved 350+ algorithmic problems across <a href="https://judge.beecrowd.com/en/profile/660154" target="_blank" rel="noopener noreferrer" class="ext-link">Beecrowd</a>, <a href="https://codeforces.com/profile/Khalid_17" target="_blank" rel="noopener noreferrer" class="ext-link">Codeforces</a>, and <a href="https://www.codechef.com/users/roushan_khalid" target="_blank" rel="noopener noreferrer" class="ext-link">CodeChef</a>.
+        </p>
       </div>
-      <div>Daffodil International University</div>
-      <p class="edu-detail">
-        <strong>Coursework &amp; Activities:</strong> Software Design, Algorithms, Databases, Machine Learning; Data Science Club, Office Secretary (SE Club), Executive Member (BASIS Students' Forum).
-      </p>
-      <p class="edu-detail">
-        <strong>Competitive Programming:</strong> Solved 350+ algorithmic problems across <a href="https://judge.beecrowd.com/en/profile/660154" target="_blank" rel="noopener noreferrer" class="ext-link">Beecrowd</a>, <a href="https://codeforces.com/profile/Khalid_17" target="_blank" rel="noopener noreferrer" class="ext-link">Codeforces</a>, and <a href="https://www.codechef.com/users/roushan_khalid" target="_blank" rel="noopener noreferrer" class="ext-link">CodeChef</a>.
-      </p>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div><strong>Higher Secondary Certificate (HSC), Science Group</strong> — GPA: <strong>4.50 / 5.00</strong></div>
+          <div class="entry-meta">2020 &nbsp;|&nbsp; Khulna, Bangladesh</div>
+        </div>
+        <div>Al-Hajj Sarowar Khan College, Senhati</div>
+        <p class="edu-detail"><strong>Board:</strong> Board of Intermediate and Secondary Education, Jashore</p>
+      </div>
     </section>
 
     <section class="section">
@@ -527,8 +603,8 @@
     <section class="section">
       <h2 class="section-title">Global Certifications</h2>
       <ul class="compact-list">
-        <li><strong>Supervised Machine Learning: Regression &amp; Classification — DeepLearning.AI</strong> (Gradient descent, neural networks)</li>
-        <li><strong>Machine Learning Foundations — AWS Academy</strong> (Feature engineering, data preprocessing, AWS ML services)</li>
+        <li><strong>Supervised Machine Learning — DeepLearning.AI</strong> (Regression, classification, gradient descent, neural networks)</li>
+        <li><strong>Machine Learning Foundations — AWS Academy</strong> (Feature engineering, data preprocessing, AWS ML)</li>
         <li><strong>Hands-On Introduction to Containers with Docker — Udemy</strong> (Dockerfiles, images, networking, volumes, Docker Compose)</li>
       </ul>
     </section>
